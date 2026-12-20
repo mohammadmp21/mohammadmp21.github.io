@@ -24,9 +24,9 @@
       --surface-economy: #E6EFEF;
       --border: #D5E0EA;
       --border-economy: #BDD0D0;
-      --text: #1E2C3A;
-      --muted: #5A6F82;
-      --pine: #3B5B5C;
+      --text: #1E2D38;
+      --muted: #5A6D7C;
+      --pine: #2E5A4C;
       --ice: #6C8EAD;
       --champagne: #8C765C;
       --leader: #C6D4E1;
@@ -170,6 +170,21 @@
       }
     }
 
+    @keyframes logoFadeUp {
+      0% {
+        opacity: 0;
+        transform: translateY(12px) scale(0.96);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .logo-fade-in {
+      animation: logoFadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
     @keyframes frostShimmer {
       0% {
         background-position: 180% center;
@@ -293,6 +308,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
+      .logo-fade-in,
       .alvin-title-anim,
       .animated-underline-wrap,
       .animated-underline-bar::after,
@@ -301,7 +317,7 @@
       }
       .alvin-title-anim {
         background-image: none;
-        color: #1E2C3A;
+        color: #1E2D38;
       }
     }
   </style>
@@ -319,34 +335,170 @@
 
           <!-- 4 Decorative Curved Corner Brackets with Dots -->
           <svg class="absolute top-3.5 right-3.5 w-11 h-11 sm:w-14 sm:h-14 pointer-events-none" viewBox="0 0 60 60" fill="none" aria-hidden="true">
-            <path d="M56 44 V18 C56 10.268 49.732 4 42 4 H16" stroke="#3B5B5C" stroke-width="2" stroke-linecap="round" />
+            <path d="M56 44 V18 C56 10.268 49.732 4 42 4 H16" stroke="#2E5A4C" stroke-width="2" stroke-linecap="round" />
             <circle cx="43" cy="17" r="3" fill="#6C8EAD" />
           </svg>
           <svg class="absolute top-3.5 left-3.5 w-11 h-11 sm:w-14 sm:h-14 -scale-x-100 pointer-events-none" viewBox="0 0 60 60" fill="none" aria-hidden="true">
-            <path d="M56 44 V18 C56 10.268 49.732 4 42 4 H16" stroke="#3B5B5C" stroke-width="2" stroke-linecap="round" />
+            <path d="M56 44 V18 C56 10.268 49.732 4 42 4 H16" stroke="#2E5A4C" stroke-width="2" stroke-linecap="round" />
             <circle cx="43" cy="17" r="3" fill="#6C8EAD" />
           </svg>
           <svg class="absolute bottom-3.5 right-3.5 w-11 h-11 sm:w-14 sm:h-14 -scale-y-100 pointer-events-none" viewBox="0 0 60 60" fill="none" aria-hidden="true">
-            <path d="M56 44 V18 C56 10.268 49.732 4 42 4 H16" stroke="#3B5B5C" stroke-width="2" stroke-linecap="round" />
+            <path d="M56 44 V18 C56 10.268 49.732 4 42 4 H16" stroke="#2E5A4C" stroke-width="2" stroke-linecap="round" />
             <circle cx="43" cy="17" r="3" fill="#6C8EAD" />
           </svg>
           <svg class="absolute bottom-3.5 left-3.5 w-11 h-11 sm:w-14 sm:h-14 -scale-x-100 -scale-y-100 pointer-events-none" viewBox="0 0 60 60" fill="none" aria-hidden="true">
-            <path d="M56 44 V18 C56 10.268 49.732 4 42 4 H16" stroke="#3B5B5C" stroke-width="2" stroke-linecap="round" />
+            <path d="M56 44 V18 C56 10.268 49.732 4 42 4 H16" stroke="#2E5A4C" stroke-width="2" stroke-linecap="round" />
             <circle cx="43" cy="17" r="3" fill="#6C8EAD" />
           </svg>
 
-          <!-- Subtle Winter Snowflake Ornament & English Subtitle -->
-          <div class="flex flex-col items-center justify-center gap-2 mb-3">
-            <svg class="w-5 h-5 text-[#6C8EAD]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="12" y1="2" x2="12" y2="22" />
-              <line x1="2" y1="12" x2="22" y2="12" />
-              <line x1="4.93" y1="4.93" x2="19.07" y2="19.07" />
-              <line x1="19.07" y1="4.93" x2="4.93" y2="19.07" />
+          <!-- Uploaded ELVIN Logo (Inline SVG Recreation) -->
+          <!-- نکته: در صورت آپلود فایل تصویر لوگو در هاست، می‌توانید کل این تگ svg را با <img src="logo.jpg" alt="لوگو کافه الوین" class="w-32 sm:w-40 mx-auto" /> جایگزین کنید -->
+          <div class="logo-fade-in flex justify-center mb-4 sm:mb-5">
+            <svg class="w-32 h-36 sm:w-40 sm:h-44 drop-shadow-[0_6px_14px_rgba(30,45,56,0.12)]" viewBox="0 0 240 265" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="لوگو کافه الوین ELVIN">
+              <defs>
+                <!-- Clip path for layered wavy bands inside coffee cup -->
+                <clipPath id="elvinCupClip">
+                  <path d="M84 118 C84 152 100 169 124 169 C148 169 164 152 164 118 Z" />
+                </clipPath>
+              </defs>
+
+              <!-- Outer Rounded Hexagon Fill & Forest Green Border -->
+              <path
+                d="M111 22 C116.5 19 123.5 19 129 22 L205 64 C210.5 67 214 73 214 79.5 L214 191.5 C214 198 210.5 204 205 207 L129 249 C123.5 252 116.5 252 111 249 L35 207 C29.5 204 26 198 26 191.5 L26 79.5 C26 73 29.5 67 35 64 Z"
+                fill="#FFFFFF"
+                stroke="#136F2E"
+                stroke-width="4.5"
+                stroke-linejoin="round"
+              />
+              <!-- Inner Thin Forest Green Hexagon Border -->
+              <path
+                d="M112.5 30 C117 27.5 123 27.5 127.5 30 L198 69 C202.5 71.5 205.5 76.5 205.5 82 L205.5 189 C205.5 194.5 202.5 199.5 198 202 L127.5 241 C123 243.5 117 243.5 112.5 241 L42 202 C37.5 199.5 34.5 194.5 34.5 189 L34.5 82 C34.5 76.5 37.5 71.5 42 69 Z"
+                fill="none"
+                stroke="#136F2E"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+              />
+
+              <!-- Three Sprouting Leaves at Top Center -->
+              <!-- Left Olive-Lime Leaf -->
+              <g>
+                <path d="M114 89 C94 92 78 78 74 59 C94 58 111 70 114 89 Z" fill="#82B422" />
+                <path d="M112 87 C101 80 91 72 82 65" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" />
+              </g>
+              <!-- Right Medium-Green Leaf -->
+              <g>
+                <path d="M128 89 C148 92 164 78 168 59 C148 58 131 70 128 89 Z" fill="#3B9B2E" />
+                <path d="M130 87 C141 80 151 72 160 65" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" />
+              </g>
+              <!-- Center Large Upright Dark Forest-Green Leaf (breaking over top vertex) -->
+              <g>
+                <path d="M120 79 C100 57 98 29 120 9 C142 29 140 57 120 79 Z" fill="#0E6E2B" />
+                <path d="M120 77 C118 59 119 42 120 27" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+              </g>
+
+              <!-- Stylized Coffee Cup -->
+              <!-- Right Handle -->
+              <path
+                d="M159 125 C177 122 183 136 177 148 C172 157 160 159 151 157"
+                fill="none"
+                stroke="#0F6B2B"
+                stroke-width="6.5"
+                stroke-linecap="round"
+              />
+              <!-- Cup Base Silhouette -->
+              <path d="M84 118 C84 152 100 169 124 169 C148 169 164 152 164 118 Z" fill="#0F6B2B" />
+              <!-- 3 Layered Wavy Horizontal Green Bands inside Cup -->
+              <g clip-path="url(#elvinCupClip)">
+                <path d="M80 132 Q104 124 124 137 T168 134 L168 174 L80 174 Z" fill="#3D9A30" />
+                <path d="M80 144 Q104 137 124 150 T168 147 L168 174 L80 174 Z" fill="#82B622" />
+                <path d="M80 158 Q108 166 132 163 T168 158 L168 174 L80 174 Z" fill="#0B5A23" />
+              </g>
+              <!-- Cup Rim -->
+              <ellipse cx="124" cy="118" rx="40" ry="12" fill="#FFFFFF" stroke="#0F6B2B" stroke-width="2.6" />
+              <!-- Espresso Coffee Surface -->
+              <ellipse cx="124" cy="118.5" rx="34.5" ry="9.2" fill="#5A3310" />
+              <!-- Inner Crema Ring -->
+              <ellipse cx="124" cy="118.5" rx="28" ry="6.8" fill="none" stroke="#8F5A2B" stroke-width="1.2" opacity="0.7" />
+              <!-- Crisp White Heart Latte Art -->
+              <path
+                d="M124 125.5 C119 121.8 111 119.5 111 115.6 C111 113.3 113.8 112.2 116.5 112.9 C119.2 113.6 121.8 115.5 124 117.6 C126.2 115.5 128.8 113.6 131.5 112.9 C134.2 112.2 137 113.3 137 115.6 C137 119.5 129 121.8 124 125.5 Z"
+                fill="#FFFFFF"
+              />
+              <!-- Inner Latte Art Heart Swirl -->
+              <path
+                d="M124 123 C121 120.8 116.5 119.3 116.5 116.8 C116.5 115.6 118 115 119.7 115.5 C121.3 116 122.8 117 124 118.3 C125.2 117 126.7 116 128.3 115.5 C130 115 131.5 115.6 131.5 116.8 C131.5 119.3 127 120.8 124 123 Z"
+                fill="#5A3310"
+              />
+              <path
+                d="M124 121.4 C122.2 120 119.5 119 119.5 117.6 C119.5 116.8 120.6 116.4 121.6 116.8 C122.6 117.1 123.4 117.8 124 118.6 C124.6 117.8 125.4 117.1 126.4 116.8 C127.4 116.4 128.5 116.8 128.5 117.6 C128.5 119 125.8 120 124 121.4 Z"
+                fill="#FFFFFF"
+              />
+
+              <!-- Graceful Brown Curling Steam Ribbon Rising Toward Middle Leaf -->
+              <path
+                d="M122 115 C116 107 113 101 118 93 C122 86 126 82 122 76 C129 81 130 89 124 96 C120 101 121 107 124 114 Z"
+                fill="#603612"
+              />
+              <path
+                d="M124.5 112 C122 106 123 101 127 96 C130 92 130 88 127 84"
+                fill="none"
+                stroke="#FFFFFF"
+                stroke-width="1.3"
+                stroke-linecap="round"
+                opacity="0.85"
+              />
+
+              <!-- Bottom-Left Coffee Beans & Small Green Leaf -->
+              <!-- Small Green Leaf Behind Beans -->
+              <g>
+                <path d="M84 155 C74 148 70 137 72 128 C82 131 89 142 84 155 Z" fill="#3B9B2E" />
+                <path d="M82 152 C79 145 77 139 75 134" stroke="#FFFFFF" stroke-width="1.1" stroke-linecap="round" />
+              </g>
+              <!-- Left Angled Brown Coffee Bean -->
+              <g transform="translate(76 160) rotate(-18)">
+                <ellipse cx="0" cy="0" rx="10" ry="7.2" fill="#5A3310" stroke="#FFFFFF" stroke-width="1.2" />
+                <path d="M-8 0 Q0 2.5 8 0" fill="none" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round" />
+              </g>
+              <!-- Right Angled Brown Coffee Bean -->
+              <g transform="translate(93 158) rotate(38)">
+                <ellipse cx="0" cy="0" rx="10.5" ry="7.6" fill="#5A3310" stroke="#FFFFFF" stroke-width="1.2" />
+                <path d="M-8.5 0 Q0 -2.6 8.5 0" fill="none" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round" />
+              </g>
+
+              <!-- Bold Uppercase "ELVIN" Lettering -->
+              <text
+                x="120"
+                y="207"
+                text-anchor="middle"
+                fill="#0E5A24"
+                font-family="'Segoe UI', 'Vazirmatn', Arial, sans-serif"
+                font-size="38"
+                font-weight="800"
+                letter-spacing="5"
+              >
+                ELVIN
+              </text>
+
+              <!-- Bottom Divider: Two Thin Green Lines Flanking Upright Bean + Two Tiny Lime Leaves -->
+              <line x1="65" y1="223" x2="104" y2="223" stroke="#136F2E" stroke-width="1.6" stroke-linecap="round" />
+              <line x1="136" y1="223" x2="175" y2="223" stroke="#136F2E" stroke-width="1.6" stroke-linecap="round" />
+
+              <!-- Upright Coffee Bean -->
+              <g transform="translate(120 223)">
+                <ellipse cx="0" cy="0" rx="6.2" ry="8.5" fill="#5A3310" />
+                <path d="M0 -7.2 Q2.2 0 0 7.2" fill="none" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round" />
+              </g>
+
+              <!-- Two Tiny Lime-Green Leaves Beneath Bean -->
+              <path d="M117 235 C110 236 105 233 103 229 C110 228 115 231 117 235 Z" fill="#82B422" />
+              <path d="M123 235 C130 236 135 233 137 229 C130 228 125 231 123 235 Z" fill="#82B422" />
             </svg>
-            <p class="en-cinzel text-[10px] sm:text-xs font-semibold tracking-[0.26em] text-[#8C765C] uppercase">
-              ARTISAN COFFEE &amp; TEA HOUSE
-            </p>
           </div>
+
+          <!-- Tracked English Subtitle -->
+          <p class="en-cinzel text-[10px] sm:text-xs font-semibold tracking-[0.26em] text-[#8C765C] uppercase mb-2.5">
+            ARTISAN COFFEE &amp; TEA HOUSE
+          </p>
 
           <!-- Main Bold Persian Title with Matte Frost-Silver Shimmer Animation -->
           <h1 class="alvin-title-anim text-4xl sm:text-6xl font-extrabold tracking-tight leading-tight">
@@ -362,19 +514,19 @@
           <!-- Bottom Flanked Subtitle -->
           <div class="mt-4 sm:mt-5 flex items-center justify-center gap-3.5 sm:gap-5">
             <span class="h-[1.5px] w-12 sm:w-24 bg-[#6C8EAD]/65 rounded-full"></span>
-            <span class="text-base sm:text-xl font-bold text-[#5A6F82]">منوی دیجیتال</span>
+            <span class="text-base sm:text-xl font-bold text-[#5A6D7C]">منوی دیجیتال</span>
             <span class="h-[1.5px] w-12 sm:w-24 bg-[#6C8EAD]/65 rounded-full"></span>
           </div>
 
-          <!-- Cozy Winter Tagline -->
-          <p class="mt-2.5 text-xs sm:text-sm text-[#5A6F82]">
-            تجربه‌ای گرم از طعم و آرامش در روزهای زمستانی
+          <!-- Brief Tagline -->
+          <p class="mt-2.5 text-xs sm:text-sm text-[#5A6D7C]">
+            تجربه‌ای متفاوت از طعم و آرامش
           </p>
 
           <!-- Price Unit Badge -->
-          <div class="mt-5 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#EEF3F7] border border-[#D5E0EA] text-xs text-[#5A6F82]">
-            <span class="w-1.5 h-1.5 rounded-full bg-[#3B5B5C]"></span>
-            <span>تمامی قیمت‌ها به <strong class="text-[#1E2C3A] font-bold">هزار تومان</strong> می‌باشد</span>
+          <div class="mt-5 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#EEF3F7] border border-[#D5E0EA] text-xs text-[#5A6D7C]">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#2E5A4C]"></span>
+            <span>قیمت‌ها به <strong class="text-[#1E2D38] font-bold">هزار تومان</strong></span>
           </div>
         </div>
       </div>
@@ -1195,7 +1347,7 @@
           <line x1="4.93" y1="4.93" x2="19.07" y2="19.07" />
           <line x1="19.07" y1="4.93" x2="4.93" y2="19.07" />
         </svg>
-        <span class="text-sm sm:text-base font-bold text-[#1E2C3A]">کافه الوین <span class="text-[#6C8EAD] mx-1">•</span> منوی زمستانی</span>
+        <span class="text-sm sm:text-base font-bold text-[#1E2D38]">کافه الوین <span class="text-[#6C8EAD] mx-1">|</span> منوی دیجیتال زمستانی</span>
         <svg class="w-4 h-4 text-[#6C8EAD]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <line x1="12" y1="2" x2="12" y2="22" />
           <line x1="2" y1="12" x2="22" y2="12" />
@@ -1204,7 +1356,7 @@
         </svg>
         <span class="h-px w-8 sm:w-12 bg-[#6C8EAD]/50"></span>
       </div>
-      <p class="text-xs text-[#5A6F82]">تمامی قیمت‌ها به هزار تومان می‌باشد</p>
+      <p class="text-xs text-[#5A6D7C]">قیمت‌ها به هزار تومان</p>
     </div>
   </footer>
 
