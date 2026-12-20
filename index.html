@@ -3,49 +3,75 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>کافه الوین | منوی دیجیتال زمستانی</title>
+  <title>کافه الوین | منوی دیجیتال</title>
 
-  <!-- Google Fonts: Vazirmatn (RTL Persian) & Cinzel (Classic English Subtitles) -->
+  <!-- Google Fonts: Vazirmatn (300-900) & Cormorant Garamond -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
   <style>
     /* =========================================================================
-       COZY MATTE WINTER PALETTE (LIGHT MODE ONLY — ZERO NEON, ZERO DARK MODE)
+       MATTE DEEP OCEAN-BLUE / DARK PETROL-NAVY PALETTE (NO NEON)
        ========================================================================= */
     :root {
-      --bg: #EEF3F7;
-      --surface: #FAFBFD;
-      --surface-tint: #F1F6FA;
-      --surface-economy: #E6EFEF;
-      --border: #D5E0EA;
-      --border-economy: #BDD0D0;
-      --text: #1E2D38;
-      --muted: #5A6D7C;
-      --pine: #2E5A4C;
-      --ice: #6C8EAD;
-      --champagne: #8C765C;
-      --leader: #C6D4E1;
+      --bg-abyss: #082332;
+      --bg-deep: #0C3145;
+      --card-petrol: #0E364B;
+      --card-hover: #14445D;
+      --nav-ocean: #0A293A;
+      --economy-abyss: #061A26;
+      --economy-row: #0B2A3C;
+      --economy-row-hover: #113950;
+      --border-mist: #2B5F78;
+      --border-nav: #235269;
+      --accent-seafoam: #7CAEC5;
+      --frame-seafoam: #6F9EB5;
+      --frame-champagne: #C7AE88;
+      --economy-border: #B59B74;
+      --text-foam: #EDF5F9;
+      --text-mist: #9FBECF;
+      --price-champagne: #DFC9A6;
+      --leader-line: rgba(124, 174, 197, 0.34);
     }
 
     * {
       box-sizing: border-box;
     }
 
+    /* Subtle lightweight ocean-marble vein CSS background (no fixed attachment, no heavy filters) */
     body {
-      background-color: var(--bg);
-      color: var(--text);
+      background-color: var(--bg-abyss);
+      background-image:
+        radial-gradient(ellipse 85% 45% at 15% 12%, rgba(43, 95, 120, 0.28) 0%, transparent 62%),
+        radial-gradient(ellipse 70% 50% at 88% 28%, rgba(124, 174, 197, 0.14) 0%, transparent 58%),
+        radial-gradient(ellipse 90% 55% at 50% 65%, rgba(12, 49, 69, 0.72) 0%, transparent 72%),
+        repeating-linear-gradient(
+          118deg,
+          rgba(124, 174, 197, 0.032) 0px,
+          rgba(124, 174, 197, 0.032) 2px,
+          transparent 2px,
+          transparent 38px
+        ),
+        repeating-linear-gradient(
+          -52deg,
+          rgba(237, 245, 249, 0.022) 0px,
+          rgba(237, 245, 249, 0.022) 1px,
+          transparent 1px,
+          transparent 46px
+        ),
+        linear-gradient(180deg, #082332 0%, #0C3145 48%, #082332 100%);
+      color: var(--text-foam);
       font-family: 'Vazirmatn', sans-serif;
       overflow-x: hidden;
       min-height: 100vh;
     }
 
-    .en-cinzel {
-      font-family: 'Cinzel', Georgia, serif;
+    .en-serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
     }
 
     /* Tabular numerals for crisp vertical price alignment */
@@ -58,38 +84,39 @@
     .dotted-leader {
       flex: 1 1 auto;
       min-width: 14px;
-      border-bottom: 1px dotted var(--leader);
+      border-bottom: 1px dotted var(--leader-line);
       margin: 0 0.65rem;
       position: relative;
       top: -5px;
     }
 
-    /* Vintage Double-Framed Winter Hero Banner */
+    /* Vintage Double-Framed Ocean Banner */
     .hero-frame-outer {
-      background-color: #FAFBFD;
-      border: 2px solid rgba(59, 91, 92, 0.55);
+      background-color: var(--card-petrol);
+      border: 2px solid var(--frame-seafoam);
       border-radius: 26px;
       padding: 8px;
-      box-shadow: 0 3px 14px rgba(30, 44, 58, 0.045);
+      box-shadow: 0 10px 28px rgba(3, 14, 22, 0.42);
     }
 
     .hero-frame-inner {
-      border: 1.5px solid rgba(108, 142, 173, 0.55);
+      border: 1.5px solid rgba(199, 174, 136, 0.65);
       border-radius: 19px;
-      background-color: #FAFBFD;
+      background-color: var(--card-petrol);
+      background-image: radial-gradient(circle at top center, rgba(43, 95, 120, 0.25) 0%, transparent 70%);
       position: relative;
     }
 
-    /* Standard Winter Menu Card */
+    /* Standard Petrol-Blue Menu Card */
     .menu-card {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      box-shadow: 0 2px 10px rgba(30, 44, 58, 0.035);
+      background-color: var(--card-petrol);
+      border: 1px solid var(--border-mist);
+      box-shadow: 0 6px 20px rgba(3, 14, 22, 0.32);
     }
 
-    /* Coffee Sections: Frosted Pine Vertical Accent Rail */
+    /* Coffee Sections: Matte Seafoam-Mist Vertical Accent Rail */
     .espresso-rail {
-      border-right: 2px solid var(--pine);
+      border-right: 2px solid var(--accent-seafoam);
     }
     .espresso-rail-row {
       position: relative;
@@ -102,48 +129,62 @@
       top: 1.25rem;
       width: 0.65rem;
       height: 1.5px;
-      background-color: var(--ice);
-      opacity: 0.85;
+      background-color: var(--accent-seafoam);
+      opacity: 0.72;
     }
 
     /* Vintage Double-Bordered Frame for Herbal Tea */
     .vintage-frame {
-      background-color: var(--surface);
-      border: 1.5px solid rgba(108, 142, 173, 0.55);
-      box-shadow: inset 0 0 0 6px var(--surface), inset 0 0 0 7px rgba(59, 91, 92, 0.35), 0 2px 10px rgba(30, 44, 58, 0.035);
+      background-color: var(--card-petrol);
+      border: 1.5px solid var(--frame-seafoam);
+      box-shadow:
+        inset 0 0 0 6px var(--card-petrol),
+        inset 0 0 0 7px rgba(199, 174, 136, 0.45),
+        0 6px 20px rgba(3, 14, 22, 0.34);
     }
 
-    /* Distinguished Frosted-Pine Economy Card */
+    /* Distinguished Deepest Abyssal Navy Economy Card with Double Matte Champagne Border */
     .economy-frame {
-      background-color: var(--surface-economy);
-      border: 1.5px solid var(--border-economy);
-      box-shadow: inset 0 0 0 6px var(--surface-economy), inset 0 0 0 7px rgba(59, 91, 92, 0.32), 0 2px 10px rgba(30, 44, 58, 0.04);
+      background-color: var(--economy-abyss);
+      border: 1.5px solid var(--economy-border);
+      box-shadow:
+        inset 0 0 0 6px var(--economy-abyss),
+        inset 0 0 0 7px rgba(181, 155, 116, 0.58),
+        0 8px 24px rgba(2, 10, 16, 0.48);
     }
 
-    /* Subtle hover on read-only rows */
+    /* Subtle matte hover on read-only rows */
     .menu-item-row {
       border-radius: 0.55rem;
       transition: background-color 140ms ease;
     }
     .menu-item-row:hover {
-      background-color: var(--surface-tint);
+      background-color: var(--card-hover);
+    }
+    .economy-item-row {
+      border-radius: 0.75rem;
+      transition: background-color 140ms ease;
+    }
+    .economy-item-row:hover {
+      background-color: var(--economy-row-hover);
     }
 
     /* Category Pills */
     .cat-pill {
-      background-color: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--muted);
+      background-color: var(--card-petrol);
+      border: 1px solid var(--border-mist);
+      color: var(--text-mist);
       transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
     }
     .cat-pill:hover {
-      border-color: rgba(59, 91, 92, 0.45);
-      color: var(--text);
+      border-color: var(--accent-seafoam);
+      color: var(--text-foam);
+      background-color: var(--card-hover);
     }
     .cat-pill-active {
-      background-color: var(--pine) !important;
-      color: #FAFBFD !important;
-      border-color: var(--pine) !important;
+      background-color: #2B5F78 !important;
+      color: #EDF5F9 !important;
+      border-color: #7CAEC5 !important;
       font-weight: 700 !important;
     }
 
@@ -157,7 +198,7 @@
     }
 
     /* =========================================================================
-       MATTE WINTER FROST-SILVER TEXT & UNDERLINE ANIMATIONS (ZERO NEON)
+       MATTE ICE-SILVER / CHAMPAGNE TEXT & UNDERLINE ANIMATIONS (ZERO NEON)
        ========================================================================= */
     @keyframes titleReveal {
       0% {
@@ -185,7 +226,7 @@
       animation: logoFadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    @keyframes frostShimmer {
+    @keyframes iceChampagneShimmer {
       0% {
         background-position: 180% center;
       }
@@ -198,13 +239,13 @@
       display: inline-block;
       background-image: linear-gradient(
         110deg,
-        #1E2C3A 0%,
-        #1E2C3A 35%,
-        #5A6F82 46%,
-        #9BB4CA 50%,
-        #5A6F82 54%,
-        #1E2C3A 65%,
-        #1E2C3A 100%
+        #EDF5F9 0%,
+        #EDF5F9 34%,
+        #DFC9A6 46%,
+        #FFFFFF 50%,
+        #9FBECF 54%,
+        #EDF5F9 66%,
+        #EDF5F9 100%
       );
       background-size: 240% auto;
       -webkit-background-clip: text;
@@ -212,7 +253,7 @@
       color: transparent;
       animation:
         titleReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards,
-        frostShimmer 5.8s ease-in-out 0.9s infinite;
+        iceChampagneShimmer 5.6s ease-in-out 0.9s infinite;
     }
 
     @keyframes lineExpand {
@@ -238,7 +279,7 @@
     @keyframes diamondPulse {
       0%, 100% {
         transform: rotate(45deg) scale(1);
-        opacity: 0.92;
+        opacity: 0.9;
       }
       50% {
         transform: rotate(45deg) scale(1.16);
@@ -266,9 +307,9 @@
       background: linear-gradient(
         90deg,
         transparent 0%,
-        rgba(108, 142, 173, 0.72) 22%,
-        #3B5B5C 50%,
-        rgba(108, 142, 173, 0.72) 78%,
+        rgba(124, 174, 197, 0.58) 22%,
+        #C7AE88 50%,
+        rgba(124, 174, 197, 0.58) 78%,
         transparent 100%
       );
       overflow: hidden;
@@ -281,7 +322,7 @@
       background: linear-gradient(
         90deg,
         transparent 0%,
-        rgba(250, 251, 253, 0.88) 50%,
+        rgba(237, 245, 249, 0.88) 50%,
         transparent 100%
       );
       animation: lineSheen 3.8s ease-in-out 1.1s infinite;
@@ -291,43 +332,30 @@
       position: absolute;
       width: 8px;
       height: 8px;
-      background-color: #6C8EAD;
-      border: 1.5px solid #FAFBFD;
-      box-shadow: 0 0 0 1px #3B5B5C;
+      background-color: #DFC9A6;
+      border: 1.5px solid #0E364B;
+      box-shadow: 0 0 0 1px #7CAEC5;
       animation: diamondPulse 3.8s ease-in-out 1.1s infinite;
     }
 
     /* Full-Viewport Non-Blocking Snow Canvas */
-    #snow-canvas {
+    #snowCanvas {
       position: fixed;
-      inset: 0;
+      top: 0;
+      left: 0;
       width: 100vw;
       height: 100vh;
       pointer-events: none;
-      z-index: 45;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .logo-fade-in,
-      .alvin-title-anim,
-      .animated-underline-wrap,
-      .animated-underline-bar::after,
-      .animated-underline-diamond {
-        animation: none !important;
-      }
-      .alvin-title-anim {
-        background-image: none;
-        color: #1E2D38;
-      }
+      z-index: 9999;
     }
   </style>
 </head>
-<body class="antialiased selection:bg-[#3B5B5C] selection:text-[#FAFBFD]">
+<body class="antialiased selection:bg-[#2B5F78] selection:text-[#EDF5F9]">
 
   <!-- ================= GENTLE FALLING SNOWFLAKES CANVAS ================= -->
-  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <canvas id="snowCanvas" aria-hidden="true"></canvas>
 
-  <!-- ================= TOP VINTAGE FRAMED WINTER HERO BANNER ================= -->
+  <!-- ================= TOP VINTAGE FRAMED OCEAN HERO BANNER ================= -->
   <header id="top" class="pt-6 pb-5 sm:pt-9 sm:pb-7 px-4 sm:px-6 lg:px-8 relative z-10">
     <div class="max-w-4xl mx-auto">
       <div class="hero-frame-outer">
@@ -335,28 +363,26 @@
 
           <!-- 4 Decorative Curved Corner Brackets with Dots -->
           <svg class="absolute top-3.5 right-3.5 w-11 h-11 sm:w-14 sm:h-14 pointer-events-none" viewBox="0 0 60 60" fill="none" aria-hidden="true">
-            <path d="M56 44 V18 C56 10.268 49.732 4 42 4 H16" stroke="#2E5A4C" stroke-width="2" stroke-linecap="round" />
-            <circle cx="43" cy="17" r="3" fill="#6C8EAD" />
+            <path d="M56 44 V18 C56 10.268 49.732 4 42 4 H16" stroke="#6F9EB5" stroke-width="2" stroke-linecap="round" />
+            <circle cx="43" cy="17" r="3" fill="#C7AE88" />
           </svg>
           <svg class="absolute top-3.5 left-3.5 w-11 h-11 sm:w-14 sm:h-14 -scale-x-100 pointer-events-none" viewBox="0 0 60 60" fill="none" aria-hidden="true">
-            <path d="M56 44 V18 C56 10.268 49.732 4 42 4 H16" stroke="#2E5A4C" stroke-width="2" stroke-linecap="round" />
-            <circle cx="43" cy="17" r="3" fill="#6C8EAD" />
+            <path d="M56 44 V18 C56 10.268 49.732 4 42 4 H16" stroke="#6F9EB5" stroke-width="2" stroke-linecap="round" />
+            <circle cx="43" cy="17" r="3" fill="#C7AE88" />
           </svg>
           <svg class="absolute bottom-3.5 right-3.5 w-11 h-11 sm:w-14 sm:h-14 -scale-y-100 pointer-events-none" viewBox="0 0 60 60" fill="none" aria-hidden="true">
-            <path d="M56 44 V18 C56 10.268 49.732 4 42 4 H16" stroke="#2E5A4C" stroke-width="2" stroke-linecap="round" />
-            <circle cx="43" cy="17" r="3" fill="#6C8EAD" />
+            <path d="M56 44 V18 C56 10.268 49.732 4 42 4 H16" stroke="#6F9EB5" stroke-width="2" stroke-linecap="round" />
+            <circle cx="43" cy="17" r="3" fill="#C7AE88" />
           </svg>
           <svg class="absolute bottom-3.5 left-3.5 w-11 h-11 sm:w-14 sm:h-14 -scale-x-100 -scale-y-100 pointer-events-none" viewBox="0 0 60 60" fill="none" aria-hidden="true">
-            <path d="M56 44 V18 C56 10.268 49.732 4 42 4 H16" stroke="#2E5A4C" stroke-width="2" stroke-linecap="round" />
-            <circle cx="43" cy="17" r="3" fill="#6C8EAD" />
+            <path d="M56 44 V18 C56 10.268 49.732 4 42 4 H16" stroke="#6F9EB5" stroke-width="2" stroke-linecap="round" />
+            <circle cx="43" cy="17" r="3" fill="#C7AE88" />
           </svg>
 
-          <!-- Uploaded ELVIN Logo (Inline SVG Recreation) -->
-          <!-- نکته: در صورت آپلود فایل تصویر لوگو در هاست، می‌توانید کل این تگ svg را با <img src="logo.jpg" alt="لوگو کافه الوین" class="w-32 sm:w-40 mx-auto" /> جایگزین کنید -->
+          <!-- Faithful Inline SVG of the ELVIN Logo -->
           <div class="logo-fade-in flex justify-center mb-4 sm:mb-5">
-            <svg class="w-32 h-36 sm:w-40 sm:h-44 drop-shadow-[0_6px_14px_rgba(30,45,56,0.12)]" viewBox="0 0 240 265" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="لوگو کافه الوین ELVIN">
+            <svg class="w-32 h-36 sm:w-40 sm:h-44 drop-shadow-[0_8px_18px_rgba(3,14,22,0.45)]" viewBox="0 0 240 265" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="لوگو کافه الوین ELVIN">
               <defs>
-                <!-- Clip path for layered wavy bands inside coffee cup -->
                 <clipPath id="elvinCupClip">
                   <path d="M84 118 C84 152 100 169 124 169 C148 169 164 152 164 118 Z" />
                 </clipPath>
@@ -366,7 +392,7 @@
               <path
                 d="M111 22 C116.5 19 123.5 19 129 22 L205 64 C210.5 67 214 73 214 79.5 L214 191.5 C214 198 210.5 204 205 207 L129 249 C123.5 252 116.5 252 111 249 L35 207 C29.5 204 26 198 26 191.5 L26 79.5 C26 73 29.5 67 35 64 Z"
                 fill="#FFFFFF"
-                stroke="#136F2E"
+                stroke="#0F6E2A"
                 stroke-width="4.5"
                 stroke-linejoin="round"
               />
@@ -374,57 +400,48 @@
               <path
                 d="M112.5 30 C117 27.5 123 27.5 127.5 30 L198 69 C202.5 71.5 205.5 76.5 205.5 82 L205.5 189 C205.5 194.5 202.5 199.5 198 202 L127.5 241 C123 243.5 117 243.5 112.5 241 L42 202 C37.5 199.5 34.5 194.5 34.5 189 L34.5 82 C34.5 76.5 37.5 71.5 42 69 Z"
                 fill="none"
-                stroke="#136F2E"
+                stroke="#0F6E2A"
                 stroke-width="1.8"
                 stroke-linejoin="round"
               />
 
               <!-- Three Sprouting Leaves at Top Center -->
-              <!-- Left Olive-Lime Leaf -->
               <g>
                 <path d="M114 89 C94 92 78 78 74 59 C94 58 111 70 114 89 Z" fill="#82B422" />
                 <path d="M112 87 C101 80 91 72 82 65" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" />
               </g>
-              <!-- Right Medium-Green Leaf -->
               <g>
                 <path d="M128 89 C148 92 164 78 168 59 C148 58 131 70 128 89 Z" fill="#3B9B2E" />
                 <path d="M130 87 C141 80 151 72 160 65" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" />
               </g>
-              <!-- Center Large Upright Dark Forest-Green Leaf (breaking over top vertex) -->
               <g>
-                <path d="M120 79 C100 57 98 29 120 9 C142 29 140 57 120 79 Z" fill="#0E6E2B" />
+                <path d="M120 79 C100 57 98 29 120 9 C142 29 140 57 120 79 Z" fill="#0F6E2A" />
                 <path d="M120 77 C118 59 119 42 120 27" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
               </g>
 
               <!-- Stylized Coffee Cup -->
-              <!-- Right Handle -->
               <path
                 d="M159 125 C177 122 183 136 177 148 C172 157 160 159 151 157"
                 fill="none"
-                stroke="#0F6B2B"
+                stroke="#0F6E2A"
                 stroke-width="6.5"
                 stroke-linecap="round"
               />
-              <!-- Cup Base Silhouette -->
-              <path d="M84 118 C84 152 100 169 124 169 C148 169 164 152 164 118 Z" fill="#0F6B2B" />
-              <!-- 3 Layered Wavy Horizontal Green Bands inside Cup -->
+              <path d="M84 118 C84 152 100 169 124 169 C148 169 164 152 164 118 Z" fill="#0F6E2A" />
               <g clip-path="url(#elvinCupClip)">
                 <path d="M80 132 Q104 124 124 137 T168 134 L168 174 L80 174 Z" fill="#3D9A30" />
                 <path d="M80 144 Q104 137 124 150 T168 147 L168 174 L80 174 Z" fill="#82B622" />
                 <path d="M80 158 Q108 166 132 163 T168 158 L168 174 L80 174 Z" fill="#0B5A23" />
               </g>
-              <!-- Cup Rim -->
-              <ellipse cx="124" cy="118" rx="40" ry="12" fill="#FFFFFF" stroke="#0F6B2B" stroke-width="2.6" />
-              <!-- Espresso Coffee Surface -->
+              <ellipse cx="124" cy="118" rx="40" ry="12" fill="#FFFFFF" stroke="#0F6E2A" stroke-width="2.6" />
               <ellipse cx="124" cy="118.5" rx="34.5" ry="9.2" fill="#5A3310" />
-              <!-- Inner Crema Ring -->
               <ellipse cx="124" cy="118.5" rx="28" ry="6.8" fill="none" stroke="#8F5A2B" stroke-width="1.2" opacity="0.7" />
+
               <!-- Crisp White Heart Latte Art -->
               <path
                 d="M124 125.5 C119 121.8 111 119.5 111 115.6 C111 113.3 113.8 112.2 116.5 112.9 C119.2 113.6 121.8 115.5 124 117.6 C126.2 115.5 128.8 113.6 131.5 112.9 C134.2 112.2 137 113.3 137 115.6 C137 119.5 129 121.8 124 125.5 Z"
                 fill="#FFFFFF"
               />
-              <!-- Inner Latte Art Heart Swirl -->
               <path
                 d="M124 123 C121 120.8 116.5 119.3 116.5 116.8 C116.5 115.6 118 115 119.7 115.5 C121.3 116 122.8 117 124 118.3 C125.2 117 126.7 116 128.3 115.5 C130 115 131.5 115.6 131.5 116.8 C131.5 119.3 127 120.8 124 123 Z"
                 fill="#5A3310"
@@ -434,7 +451,7 @@
                 fill="#FFFFFF"
               />
 
-              <!-- Graceful Brown Curling Steam Ribbon Rising Toward Middle Leaf -->
+              <!-- Brown Curling Steam Ribbon -->
               <path
                 d="M122 115 C116 107 113 101 118 93 C122 86 126 82 122 76 C129 81 130 89 124 96 C120 101 121 107 124 114 Z"
                 fill="#603612"
@@ -448,18 +465,15 @@
                 opacity="0.85"
               />
 
-              <!-- Bottom-Left Coffee Beans & Small Green Leaf -->
-              <!-- Small Green Leaf Behind Beans -->
+              <!-- Bottom-Left Coffee Beans & Small Leaf -->
               <g>
                 <path d="M84 155 C74 148 70 137 72 128 C82 131 89 142 84 155 Z" fill="#3B9B2E" />
                 <path d="M82 152 C79 145 77 139 75 134" stroke="#FFFFFF" stroke-width="1.1" stroke-linecap="round" />
               </g>
-              <!-- Left Angled Brown Coffee Bean -->
               <g transform="translate(76 160) rotate(-18)">
                 <ellipse cx="0" cy="0" rx="10" ry="7.2" fill="#5A3310" stroke="#FFFFFF" stroke-width="1.2" />
                 <path d="M-8 0 Q0 2.5 8 0" fill="none" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round" />
               </g>
-              <!-- Right Angled Brown Coffee Bean -->
               <g transform="translate(93 158) rotate(38)">
                 <ellipse cx="0" cy="0" rx="10.5" ry="7.6" fill="#5A3310" stroke="#FFFFFF" stroke-width="1.2" />
                 <path d="M-8.5 0 Q0 -2.6 8.5 0" fill="none" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round" />
@@ -479,78 +493,68 @@
                 ELVIN
               </text>
 
-              <!-- Bottom Divider: Two Thin Green Lines Flanking Upright Bean + Two Tiny Lime Leaves -->
-              <line x1="65" y1="223" x2="104" y2="223" stroke="#136F2E" stroke-width="1.6" stroke-linecap="round" />
-              <line x1="136" y1="223" x2="175" y2="223" stroke="#136F2E" stroke-width="1.6" stroke-linecap="round" />
-
-              <!-- Upright Coffee Bean -->
+              <!-- Bottom Divider: Side Lines + Upright Bean + Two Tiny Leaves -->
+              <line x1="65" y1="223" x2="104" y2="223" stroke="#0F6E2A" stroke-width="1.6" stroke-linecap="round" />
+              <line x1="136" y1="223" x2="175" y2="223" stroke="#0F6E2A" stroke-width="1.6" stroke-linecap="round" />
               <g transform="translate(120 223)">
                 <ellipse cx="0" cy="0" rx="6.2" ry="8.5" fill="#5A3310" />
                 <path d="M0 -7.2 Q2.2 0 0 7.2" fill="none" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round" />
               </g>
-
-              <!-- Two Tiny Lime-Green Leaves Beneath Bean -->
               <path d="M117 235 C110 236 105 233 103 229 C110 228 115 231 117 235 Z" fill="#82B422" />
               <path d="M123 235 C130 236 135 233 137 229 C130 228 125 231 123 235 Z" fill="#82B422" />
             </svg>
           </div>
 
-          <!-- Tracked English Subtitle -->
-          <p class="en-cinzel text-[10px] sm:text-xs font-semibold tracking-[0.26em] text-[#8C765C] uppercase mb-2.5">
+          <!-- Spaced English Subtitle -->
+          <p class="en-serif text-xs sm:text-sm font-semibold tracking-[0.28em] text-[#DFC9A6] uppercase mb-2.5">
             ARTISAN COFFEE &amp; TEA HOUSE
           </p>
 
-          <!-- Main Bold Persian Title with Matte Frost-Silver Shimmer Animation -->
-          <h1 class="alvin-title-anim text-4xl sm:text-6xl font-extrabold tracking-tight leading-tight">
+          <!-- Main Bold Persian Title with Matte Ice-Silver / Champagne Shimmer -->
+          <h1 class="alvin-title-anim text-4xl sm:text-6xl font-black tracking-tight leading-tight">
             کافه الوین
           </h1>
 
-          <!-- Animated Decorative Line Directly Underneath «کافه الوین» -->
+          <!-- Animated Decorative Line Directly Below «کافه الوین» -->
           <div class="animated-underline-wrap" aria-hidden="true">
             <div class="animated-underline-bar"></div>
             <span class="animated-underline-diamond"></span>
           </div>
 
-          <!-- Bottom Flanked Subtitle -->
-          <div class="mt-4 sm:mt-5 flex items-center justify-center gap-3.5 sm:gap-5">
-            <span class="h-[1.5px] w-12 sm:w-24 bg-[#6C8EAD]/65 rounded-full"></span>
-            <span class="text-base sm:text-xl font-bold text-[#5A6D7C]">منوی دیجیتال</span>
-            <span class="h-[1.5px] w-12 sm:w-24 bg-[#6C8EAD]/65 rounded-full"></span>
+          <!-- Flanked Subtitle Row -->
+          <div class="mt-4 sm:mt-5 flex items-center justify-center gap-3 sm:gap-4">
+            <span class="h-[1.5px] w-10 sm:w-20 bg-[#7CAEC5]/60 rounded-full"></span>
+            <span class="text-base sm:text-xl font-bold text-[#EDF5F9]">منوی دیجیتال</span>
+            <span class="h-[1.5px] w-10 sm:w-20 bg-[#7CAEC5]/60 rounded-full"></span>
           </div>
 
           <!-- Brief Tagline -->
-          <p class="mt-2.5 text-xs sm:text-sm text-[#5A6D7C]">
+          <p class="mt-2.5 text-xs sm:text-sm text-[#9FBECF]">
             تجربه‌ای متفاوت از طعم و آرامش
           </p>
-
-          <!-- Price Unit Badge -->
-          <div class="mt-5 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#EEF3F7] border border-[#D5E0EA] text-xs text-[#5A6D7C]">
-            <span class="w-1.5 h-1.5 rounded-full bg-[#2E5A4C]"></span>
-            <span>قیمت‌ها به <strong class="text-[#1E2D38] font-bold">هزار تومان</strong></span>
-          </div>
         </div>
       </div>
     </div>
   </header>
 
   <!-- ================= STICKY SEARCH & CATEGORY NAVIGATION BAR ================= -->
-  <div id="stickyNav" class="sticky top-0 z-30 bg-[#EEF3F7] border-y border-[#D5E0EA]">
+  <div id="stickyNav" class="sticky top-0 z-30 bg-[#0A293A] border-y border-[#235269]">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-3 space-y-2.5">
-      <!-- Search Input -->
+      <!-- Instant Persian Search Input -->
       <div class="relative max-w-md mx-auto">
         <input
           id="menuSearchInput"
           type="text"
           placeholder="جستجو در منوی کافه الوین..."
-          class="w-full pr-10 pl-9 py-2 rounded-xl bg-[#FAFBFD] border border-[#D5E0EA] text-[#1E2C3A] placeholder:text-[#5A6F82]/75 text-xs sm:text-sm focus:outline-none focus:border-[#3B5B5C] transition-colors"
+          class="w-full pr-10 pl-9 py-2 rounded-xl bg-[#0E364B] border border-[#2B5F78] text-[#EDF5F9] placeholder:text-[#9FBECF]/75 text-xs sm:text-sm focus:outline-none focus:border-[#7CAEC5] focus:bg-[#124058] transition-colors"
         />
-        <svg class="w-4 h-4 text-[#3B5B5C] absolute right-3.5 top-2.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+        <svg class="w-4 h-4 text-[#7CAEC5] absolute right-3.5 top-2.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
           <circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" />
         </svg>
         <button
           id="clearSearchBtn"
           type="button"
-          class="hidden absolute left-2.5 top-1.5 w-6 h-6 rounded-md text-[#5A6F82] hover:text-[#1E2C3A] hover:bg-[#E6EFEF] items-center justify-center text-base leading-none"
+          class="hidden absolute left-2.5 top-1.5 w-6 h-6 rounded-md text-[#9FBECF] hover:text-[#EDF5F9] hover:bg-[#1C4D66] items-center justify-center text-base leading-none"
           aria-label="پاک کردن جستجو"
         >
           ×
@@ -583,61 +587,60 @@
 
         <!-- 1. قهوه بدون شیر (Black Coffee) -->
         <section id="cat1" class="menu-section menu-card rounded-2xl p-5 sm:p-7" data-cat-search="قهوه بدون شیر black coffee">
-          <div class="flex items-baseline justify-between pb-3.5 mb-3 border-b border-[#D5E0EA]">
+          <div class="flex items-baseline justify-between pb-3.5 mb-3 border-b border-[#2B5F78]">
             <div>
-              <h2 class="text-xl sm:text-2xl font-extrabold text-[#1E2C3A]">قهوه بدون شیر</h2>
-              <p class="en-cinzel text-[11px] sm:text-xs tracking-wider text-[#3B5B5C] mt-0.5 uppercase">Black Coffee</p>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-[#EDF5F9]">قهوه بدون شیر</h2>
+              <p class="en-serif text-xs sm:text-sm tracking-wider text-[#7CAEC5] mt-0.5 uppercase">Black Coffee</p>
             </div>
-            <span class="text-[11px] text-[#5A6F82]">هزار تومان</span>
           </div>
           <div class="espresso-rail space-y-0.5">
             <div class="menu-item-row espresso-rail-row py-2.5 pl-2" data-search="اسپرسو عربیکا">
               <div class="flex items-baseline justify-between gap-2">
-                <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">اسپرسو عربیکا</span>
+                <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">اسپرسو عربیکا</span>
                 <span class="dotted-leader"></span>
-                <span class="price-tabular font-extrabold text-[#8C765C] text-sm sm:text-base min-w-[40px] text-left shrink-0">۲۹۰</span>
+                <span class="price-tabular font-extrabold text-[#DFC9A6] text-sm sm:text-base min-w-[40px] text-left shrink-0">۲۹۰</span>
               </div>
             </div>
             <div class="menu-item-row espresso-rail-row py-2.5 pl-2" data-search="اسپرسو بلند">
               <div class="flex items-baseline justify-between gap-2">
-                <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">اسپرسو بلند</span>
+                <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">اسپرسو بلند</span>
                 <span class="dotted-leader"></span>
-                <span class="price-tabular font-extrabold text-[#8C765C] text-sm sm:text-base min-w-[40px] text-left shrink-0">۲۶۰</span>
+                <span class="price-tabular font-extrabold text-[#DFC9A6] text-sm sm:text-base min-w-[40px] text-left shrink-0">۲۶۰</span>
               </div>
             </div>
             <div class="menu-item-row espresso-rail-row py-2.5 pl-2" data-search="اسپرسو روبوستا">
               <div class="flex items-baseline justify-between gap-2">
-                <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">اسپرسو روبوستا</span>
+                <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">اسپرسو روبوستا</span>
                 <span class="dotted-leader"></span>
-                <span class="price-tabular font-extrabold text-[#8C765C] text-sm sm:text-base min-w-[40px] text-left shrink-0">۲۲۰</span>
+                <span class="price-tabular font-extrabold text-[#DFC9A6] text-sm sm:text-base min-w-[40px] text-left shrink-0">۲۲۰</span>
               </div>
             </div>
             <div class="menu-item-row espresso-rail-row py-2.5 pl-2" data-search="قهوه ترک">
               <div class="flex items-baseline justify-between gap-2">
-                <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">قهوه ترک</span>
+                <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">قهوه ترک</span>
                 <span class="dotted-leader"></span>
-                <span class="price-tabular font-extrabold text-[#8C765C] text-sm sm:text-base min-w-[40px] text-left shrink-0">۲۲۰</span>
+                <span class="price-tabular font-extrabold text-[#DFC9A6] text-sm sm:text-base min-w-[40px] text-left shrink-0">۲۲۰</span>
               </div>
             </div>
             <div class="menu-item-row espresso-rail-row py-2.5 pl-2" data-search="آمریکانو روبوستا">
               <div class="flex items-baseline justify-between gap-2">
-                <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">آمریکانو روبوستا</span>
+                <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">آمریکانو روبوستا</span>
                 <span class="dotted-leader"></span>
-                <span class="price-tabular font-extrabold text-[#8C765C] text-sm sm:text-base min-w-[40px] text-left shrink-0">۲۳۰</span>
+                <span class="price-tabular font-extrabold text-[#DFC9A6] text-sm sm:text-base min-w-[40px] text-left shrink-0">۲۳۰</span>
               </div>
             </div>
             <div class="menu-item-row espresso-rail-row py-2.5 pl-2" data-search="آمریکانو عربیکا">
               <div class="flex items-baseline justify-between gap-2">
-                <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">آمریکانو عربیکا</span>
+                <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">آمریکانو عربیکا</span>
                 <span class="dotted-leader"></span>
-                <span class="price-tabular font-extrabold text-[#8C765C] text-sm sm:text-base min-w-[40px] text-left shrink-0">۳۰۰</span>
+                <span class="price-tabular font-extrabold text-[#DFC9A6] text-sm sm:text-base min-w-[40px] text-left shrink-0">۳۰۰</span>
               </div>
             </div>
             <div class="menu-item-row espresso-rail-row py-2.5 pl-2" data-search="آمریکانو بلند">
               <div class="flex items-baseline justify-between gap-2">
-                <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">آمریکانو بلند</span>
+                <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">آمریکانو بلند</span>
                 <span class="dotted-leader"></span>
-                <span class="price-tabular font-extrabold text-[#8C765C] text-sm sm:text-base min-w-[40px] text-left shrink-0">۲۷۰</span>
+                <span class="price-tabular font-extrabold text-[#DFC9A6] text-sm sm:text-base min-w-[40px] text-left shrink-0">۲۷۰</span>
               </div>
             </div>
           </div>
@@ -645,75 +648,74 @@
 
         <!-- 2. قهوه با شیر (Milk Coffee) -->
         <section id="cat2" class="menu-section menu-card rounded-2xl p-5 sm:p-7" data-cat-search="قهوه با شیر milk coffee">
-          <div class="flex items-baseline justify-between pb-3.5 mb-3 border-b border-[#D5E0EA]">
+          <div class="flex items-baseline justify-between pb-3.5 mb-3 border-b border-[#2B5F78]">
             <div>
-              <h2 class="text-xl sm:text-2xl font-extrabold text-[#1E2C3A]">قهوه با شیر</h2>
-              <p class="en-cinzel text-[11px] sm:text-xs tracking-wider text-[#3B5B5C] mt-0.5 uppercase">Milk Coffee</p>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-[#EDF5F9]">قهوه با شیر</h2>
+              <p class="en-serif text-xs sm:text-sm tracking-wider text-[#7CAEC5] mt-0.5 uppercase">Milk Coffee</p>
             </div>
-            <span class="text-[11px] text-[#5A6F82]">هزار تومان</span>
           </div>
           <div class="espresso-rail space-y-0.5">
             <div class="menu-item-row espresso-rail-row py-2.5 pl-2" data-search="کورتادو">
               <div class="flex items-baseline justify-between gap-2">
-                <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">کورتادو</span>
+                <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">کورتادو</span>
                 <span class="dotted-leader"></span>
-                <span class="price-tabular font-extrabold text-[#8C765C] text-sm sm:text-base min-w-[40px] text-left shrink-0">۲۷۰</span>
+                <span class="price-tabular font-extrabold text-[#DFC9A6] text-sm sm:text-base min-w-[40px] text-left shrink-0">۲۷۰</span>
               </div>
             </div>
             <div class="menu-item-row espresso-rail-row py-2.5 pl-2" data-search="کاپوچینو">
               <div class="flex items-baseline justify-between gap-2">
-                <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">کاپوچینو</span>
+                <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">کاپوچینو</span>
                 <span class="dotted-leader"></span>
-                <span class="price-tabular font-extrabold text-[#8C765C] text-sm sm:text-base min-w-[40px] text-left shrink-0">۳۰۰</span>
+                <span class="price-tabular font-extrabold text-[#DFC9A6] text-sm sm:text-base min-w-[40px] text-left shrink-0">۳۰۰</span>
               </div>
             </div>
             <div class="menu-item-row espresso-rail-row py-2.5 pl-2" data-search="لاته">
               <div class="flex items-baseline justify-between gap-2">
-                <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">لاته</span>
+                <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">لاته</span>
                 <span class="dotted-leader"></span>
-                <span class="price-tabular font-extrabold text-[#8C765C] text-sm sm:text-base min-w-[40px] text-left shrink-0">۳۲۰</span>
+                <span class="price-tabular font-extrabold text-[#DFC9A6] text-sm sm:text-base min-w-[40px] text-left shrink-0">۳۲۰</span>
               </div>
             </div>
             <div class="menu-item-row espresso-rail-row py-2.5 pl-2" data-search="لاته کارامل">
               <div class="flex items-baseline justify-between gap-2">
-                <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">لاته کارامل</span>
+                <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">لاته کارامل</span>
                 <span class="dotted-leader"></span>
-                <span class="price-tabular font-extrabold text-[#8C765C] text-sm sm:text-base min-w-[40px] text-left shrink-0">۳۶۰</span>
+                <span class="price-tabular font-extrabold text-[#DFC9A6] text-sm sm:text-base min-w-[40px] text-left shrink-0">۳۶۰</span>
               </div>
             </div>
             <div class="menu-item-row espresso-rail-row py-2.5 pl-2" data-search="لاته فندق">
               <div class="flex items-baseline justify-between gap-2">
-                <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">لاته فندق</span>
+                <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">لاته فندق</span>
                 <span class="dotted-leader"></span>
-                <span class="price-tabular font-extrabold text-[#8C765C] text-sm sm:text-base min-w-[40px] text-left shrink-0">۳۶۰</span>
+                <span class="price-tabular font-extrabold text-[#DFC9A6] text-sm sm:text-base min-w-[40px] text-left shrink-0">۳۶۰</span>
               </div>
             </div>
             <div class="menu-item-row espresso-rail-row py-2.5 pl-2" data-search="موکا">
               <div class="flex items-baseline justify-between gap-2">
-                <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">موکا</span>
+                <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">موکا</span>
                 <span class="dotted-leader"></span>
-                <span class="price-tabular font-extrabold text-[#8C765C] text-sm sm:text-base min-w-[40px] text-left shrink-0">۳۶۰</span>
+                <span class="price-tabular font-extrabold text-[#DFC9A6] text-sm sm:text-base min-w-[40px] text-left shrink-0">۳۶۰</span>
               </div>
             </div>
             <div class="menu-item-row espresso-rail-row py-2.5 pl-2" data-search="لاته وانیل">
               <div class="flex items-baseline justify-between gap-2">
-                <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">لاته وانیل</span>
+                <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">لاته وانیل</span>
                 <span class="dotted-leader"></span>
-                <span class="price-tabular font-extrabold text-[#8C765C] text-sm sm:text-base min-w-[40px] text-left shrink-0">۳۶۰</span>
+                <span class="price-tabular font-extrabold text-[#DFC9A6] text-sm sm:text-base min-w-[40px] text-left shrink-0">۳۶۰</span>
               </div>
             </div>
             <div class="menu-item-row espresso-rail-row py-2.5 pl-2" data-search="لاته لوتوس">
               <div class="flex items-baseline justify-between gap-2">
-                <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">لاته لوتوس</span>
+                <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">لاته لوتوس</span>
                 <span class="dotted-leader"></span>
-                <span class="price-tabular font-extrabold text-[#8C765C] text-sm sm:text-base min-w-[40px] text-left shrink-0">۳۶۰</span>
+                <span class="price-tabular font-extrabold text-[#DFC9A6] text-sm sm:text-base min-w-[40px] text-left shrink-0">۳۶۰</span>
               </div>
             </div>
             <div class="menu-item-row espresso-rail-row py-2.5 pl-2" data-search="لاته نارگیل">
               <div class="flex items-baseline justify-between gap-2">
-                <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">لاته نارگیل</span>
+                <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">لاته نارگیل</span>
                 <span class="dotted-leader"></span>
-                <span class="price-tabular font-extrabold text-[#8C765C] text-sm sm:text-base min-w-[40px] text-left shrink-0">۳۶۰</span>
+                <span class="price-tabular font-extrabold text-[#DFC9A6] text-sm sm:text-base min-w-[40px] text-left shrink-0">۳۶۰</span>
               </div>
             </div>
           </div>
@@ -721,181 +723,179 @@
 
         <!-- 3. قهوه‌های سرد (Ice Coffee) -->
         <section id="cat3" class="menu-section menu-card rounded-2xl p-5 sm:p-7" data-cat-search="قهوه‌های سرد قهوه سرد ice coffee">
-          <div class="flex items-baseline justify-between pb-3.5 mb-3 border-b border-[#D5E0EA]">
+          <div class="flex items-baseline justify-between pb-3.5 mb-3 border-b border-[#2B5F78]">
             <div>
-              <h2 class="text-xl sm:text-2xl font-extrabold text-[#1E2C3A]">قهوه‌های سرد</h2>
-              <p class="en-cinzel text-[11px] sm:text-xs tracking-wider text-[#3B5B5C] mt-0.5 uppercase">Ice Coffee</p>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-[#EDF5F9]">قهوه‌های سرد</h2>
+              <p class="en-serif text-xs sm:text-sm tracking-wider text-[#7CAEC5] mt-0.5 uppercase">Ice Coffee</p>
             </div>
-            <span class="text-[11px] text-[#5A6F82]">هزار تومان</span>
           </div>
           <div class="espresso-rail space-y-0.5">
             <div class="menu-item-row espresso-rail-row py-2.5 pl-2" data-search="آیس لاته">
               <div class="flex items-baseline justify-between gap-2">
-                <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">آیس لاته</span>
+                <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">آیس لاته</span>
                 <span class="dotted-leader"></span>
-                <span class="price-tabular font-extrabold text-[#8C765C] text-sm sm:text-base min-w-[40px] text-left shrink-0">۳۴۰</span>
+                <span class="price-tabular font-extrabold text-[#DFC9A6] text-sm sm:text-base min-w-[40px] text-left shrink-0">۳۴۰</span>
               </div>
             </div>
             <div class="menu-item-row espresso-rail-row py-2.5 pl-2" data-search="آیس لاته فندق">
               <div class="flex items-baseline justify-between gap-2">
-                <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">آیس لاته فندق</span>
+                <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">آیس لاته فندق</span>
                 <span class="dotted-leader"></span>
-                <span class="price-tabular font-extrabold text-[#8C765C] text-sm sm:text-base min-w-[40px] text-left shrink-0">۳۸۰</span>
+                <span class="price-tabular font-extrabold text-[#DFC9A6] text-sm sm:text-base min-w-[40px] text-left shrink-0">۳۸۰</span>
               </div>
             </div>
             <div class="menu-item-row espresso-rail-row py-2.5 pl-2" data-search="آیس لاته نارگیل">
               <div class="flex items-baseline justify-between gap-2">
-                <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">آیس لاته نارگیل</span>
+                <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">آیس لاته نارگیل</span>
                 <span class="dotted-leader"></span>
-                <span class="price-tabular font-extrabold text-[#8C765C] text-sm sm:text-base min-w-[40px] text-left shrink-0">۳۸۰</span>
+                <span class="price-tabular font-extrabold text-[#DFC9A6] text-sm sm:text-base min-w-[40px] text-left shrink-0">۳۸۰</span>
               </div>
             </div>
             <div class="menu-item-row espresso-rail-row py-2.5 pl-2" data-search="آیس لاته وانیل">
               <div class="flex items-baseline justify-between gap-2">
-                <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">آیس لاته وانیل</span>
+                <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">آیس لاته وانیل</span>
                 <span class="dotted-leader"></span>
-                <span class="price-tabular font-extrabold text-[#8C765C] text-sm sm:text-base min-w-[40px] text-left shrink-0">۳۸۰</span>
+                <span class="price-tabular font-extrabold text-[#DFC9A6] text-sm sm:text-base min-w-[40px] text-left shrink-0">۳۸۰</span>
               </div>
             </div>
             <div class="menu-item-row espresso-rail-row py-2.5 pl-2" data-search="آیس لاته لوتوس">
               <div class="flex items-baseline justify-between gap-2">
-                <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">آیس لاته لوتوس</span>
+                <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">آیس لاته لوتوس</span>
                 <span class="dotted-leader"></span>
-                <span class="price-tabular font-extrabold text-[#8C765C] text-sm sm:text-base min-w-[40px] text-left shrink-0">۳۸۰</span>
+                <span class="price-tabular font-extrabold text-[#DFC9A6] text-sm sm:text-base min-w-[40px] text-left shrink-0">۳۸۰</span>
               </div>
             </div>
             <div class="menu-item-row espresso-rail-row py-2.5 pl-2" data-search="آیس لاته کارامل">
               <div class="flex items-baseline justify-between gap-2">
-                <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">آیس لاته کارامل</span>
+                <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">آیس لاته کارامل</span>
                 <span class="dotted-leader"></span>
-                <span class="price-tabular font-extrabold text-[#8C765C] text-sm sm:text-base min-w-[40px] text-left shrink-0">۳۸۰</span>
+                <span class="price-tabular font-extrabold text-[#DFC9A6] text-sm sm:text-base min-w-[40px] text-left shrink-0">۳۸۰</span>
               </div>
             </div>
             <div class="menu-item-row espresso-rail-row py-2.5 pl-2" data-search="آفوگاتو">
               <div class="flex items-baseline justify-between gap-2">
-                <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">آفوگاتو</span>
+                <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">آفوگاتو</span>
                 <span class="dotted-leader"></span>
-                <span class="price-tabular font-extrabold text-[#8C765C] text-sm sm:text-base min-w-[40px] text-left shrink-0">۳۹۰</span>
+                <span class="price-tabular font-extrabold text-[#DFC9A6] text-sm sm:text-base min-w-[40px] text-left shrink-0">۳۹۰</span>
               </div>
             </div>
             <div class="menu-item-row espresso-rail-row py-2.5 pl-2" data-search="آیس آمریکانو روبوستا">
               <div class="flex items-baseline justify-between gap-2">
-                <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">آیس آمریکانو روبوستا</span>
+                <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">آیس آمریکانو روبوستا</span>
                 <span class="dotted-leader"></span>
-                <span class="price-tabular font-extrabold text-[#8C765C] text-sm sm:text-base min-w-[40px] text-left shrink-0">۲۵۰</span>
+                <span class="price-tabular font-extrabold text-[#DFC9A6] text-sm sm:text-base min-w-[40px] text-left shrink-0">۲۵۰</span>
               </div>
             </div>
             <div class="menu-item-row espresso-rail-row py-2.5 pl-2" data-search="آیس آمریکانو بلند">
               <div class="flex items-baseline justify-between gap-2">
-                <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">آیس آمریکانو بلند</span>
+                <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">آیس آمریکانو بلند</span>
                 <span class="dotted-leader"></span>
-                <span class="price-tabular font-extrabold text-[#8C765C] text-sm sm:text-base min-w-[40px] text-left shrink-0">۲۹۰</span>
+                <span class="price-tabular font-extrabold text-[#DFC9A6] text-sm sm:text-base min-w-[40px] text-left shrink-0">۲۹۰</span>
               </div>
             </div>
             <div class="menu-item-row espresso-rail-row py-2.5 pl-2" data-search="آیس آمریکانو عربیکا">
               <div class="flex items-baseline justify-between gap-2">
-                <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">آیس آمریکانو عربیکا</span>
+                <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">آیس آمریکانو عربیکا</span>
                 <span class="dotted-leader"></span>
-                <span class="price-tabular font-extrabold text-[#8C765C] text-sm sm:text-base min-w-[40px] text-left shrink-0">۳۵۰</span>
+                <span class="price-tabular font-extrabold text-[#DFC9A6] text-sm sm:text-base min-w-[40px] text-left shrink-0">۳۵۰</span>
               </div>
             </div>
             <div class="menu-item-row espresso-rail-row py-2.5 pl-2" data-search="آیس ماچا وانیل">
               <div class="flex items-baseline justify-between gap-2">
-                <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">آیس ماچا وانیل</span>
+                <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">آیس ماچا وانیل</span>
                 <span class="dotted-leader"></span>
-                <span class="price-tabular font-extrabold text-[#8C765C] text-sm sm:text-base min-w-[40px] text-left shrink-0">۴۳۰</span>
+                <span class="price-tabular font-extrabold text-[#DFC9A6] text-sm sm:text-base min-w-[40px] text-left shrink-0">۴۳۰</span>
               </div>
             </div>
             <div class="menu-item-row espresso-rail-row py-2.5 pl-2" data-search="کن هیلو عربیکا">
               <div class="flex items-baseline justify-between gap-2">
-                <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">کن هیلو عربیکا</span>
+                <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">کن هیلو عربیکا</span>
                 <span class="dotted-leader"></span>
-                <span class="price-tabular font-extrabold text-[#8C765C] text-sm sm:text-base min-w-[40px] text-left shrink-0">۳۰۰</span>
+                <span class="price-tabular font-extrabold text-[#DFC9A6] text-sm sm:text-base min-w-[40px] text-left shrink-0">۳۰۰</span>
               </div>
             </div>
             <div class="menu-item-row espresso-rail-row py-2.5 pl-2" data-search="کن هیلو بلند">
               <div class="flex items-baseline justify-between gap-2">
-                <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">کن هیلو بلند</span>
+                <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">کن هیلو بلند</span>
                 <span class="dotted-leader"></span>
-                <span class="price-tabular font-extrabold text-[#8C765C] text-sm sm:text-base min-w-[40px] text-left shrink-0">۲۷۰</span>
+                <span class="price-tabular font-extrabold text-[#DFC9A6] text-sm sm:text-base min-w-[40px] text-left shrink-0">۲۷۰</span>
               </div>
             </div>
             <div class="menu-item-row espresso-rail-row py-2.5 pl-2" data-search="کن هیلو روبوستا">
               <div class="flex items-baseline justify-between gap-2">
-                <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">کن هیلو روبوستا</span>
+                <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">کن هیلو روبوستا</span>
                 <span class="dotted-leader"></span>
-                <span class="price-tabular font-extrabold text-[#8C765C] text-sm sm:text-base min-w-[40px] text-left shrink-0">۲۳۰</span>
+                <span class="price-tabular font-extrabold text-[#DFC9A6] text-sm sm:text-base min-w-[40px] text-left shrink-0">۲۳۰</span>
               </div>
             </div>
             <div class="menu-item-row espresso-rail-row py-2.5 pl-2" data-search="آیس اوبه کارامل">
               <div class="flex items-baseline justify-between gap-2">
-                <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">آیس اوبه کارامل</span>
+                <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">آیس اوبه کارامل</span>
                 <span class="dotted-leader"></span>
-                <span class="price-tabular font-extrabold text-[#8C765C] text-sm sm:text-base min-w-[40px] text-left shrink-0">۴۵۰</span>
+                <span class="price-tabular font-extrabold text-[#DFC9A6] text-sm sm:text-base min-w-[40px] text-left shrink-0">۴۵۰</span>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- 4. گرم‌نوش (Hot Drinks) & 5. چای (Tea) stacked neatly -->
+        <!-- 4. گرم‌نوش (Hot Drinks) & 5. چای (Tea) -->
         <div class="space-y-6 sm:space-y-8">
           <!-- 4. گرم‌نوش (Hot Drinks) -->
           <section id="cat4" class="menu-section menu-card rounded-2xl p-5 sm:p-7" data-cat-search="گرم‌نوش گرم نوش hot drinks">
-            <div class="flex items-baseline justify-between pb-3.5 mb-2 border-b-2 border-dashed border-[#6C8EAD]/40">
+            <div class="flex items-baseline justify-between pb-3.5 mb-2 border-b border-dashed border-[#2B5F78]">
               <div>
-                <h2 class="text-xl sm:text-2xl font-extrabold text-[#1E2C3A]">گرم‌نوش</h2>
-                <p class="en-cinzel text-[11px] sm:text-xs tracking-wider text-[#3B5B5C] mt-0.5 uppercase">Hot Drinks</p>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-[#EDF5F9]">گرم‌نوش</h2>
+                <p class="en-serif text-xs sm:text-sm tracking-wider text-[#7CAEC5] mt-0.5 uppercase">Hot Drinks</p>
               </div>
-              <span class="text-[11px] text-[#5A6F82]">هزار تومان</span>
             </div>
-            <div class="divide-y divide-dashed divide-[#D5E0EA]">
+            <div class="divide-y divide-dashed divide-[#2B5F78]/70">
               <div class="menu-item-row py-2.5 px-2" data-search="هات چاکلت">
                 <div class="flex items-baseline justify-between gap-2">
-                  <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">هات چاکلت</span>
+                  <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">هات چاکلت</span>
                   <span class="dotted-leader"></span>
-                  <span class="price-tabular font-extrabold text-[#1E2C3A] text-sm sm:text-base min-w-[40px] text-left shrink-0">۳۵۰</span>
+                  <span class="price-tabular font-extrabold text-[#DFC9A6] text-sm sm:text-base min-w-[40px] text-left shrink-0">۳۵۰</span>
                 </div>
               </div>
               <div class="menu-item-row py-2.5 px-2" data-search="هات چاکلت خامه‌ای">
                 <div class="flex items-baseline justify-between gap-2">
-                  <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">هات چاکلت خامه‌ای</span>
+                  <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">هات چاکلت خامه‌ای</span>
                   <span class="dotted-leader"></span>
-                  <span class="price-tabular font-extrabold text-[#1E2C3A] text-sm sm:text-base min-w-[40px] text-left shrink-0">۳۷۰</span>
+                  <span class="price-tabular font-extrabold text-[#DFC9A6] text-sm sm:text-base min-w-[40px] text-left shrink-0">۳۷۰</span>
                 </div>
               </div>
               <div class="menu-item-row py-2.5 px-2" data-search="هات زعفران پسته">
                 <div class="flex items-baseline justify-between gap-2">
-                  <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">هات زعفران پسته</span>
+                  <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">هات زعفران پسته</span>
                   <span class="dotted-leader"></span>
-                  <span class="price-tabular font-extrabold text-[#1E2C3A] text-sm sm:text-base min-w-[40px] text-left shrink-0">۳۸۰</span>
+                  <span class="price-tabular font-extrabold text-[#DFC9A6] text-sm sm:text-base min-w-[40px] text-left shrink-0">۳۸۰</span>
                 </div>
               </div>
               <div class="menu-item-row py-2.5 px-2" data-search="ماسالا">
                 <div class="flex items-baseline justify-between gap-2">
-                  <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">ماسالا</span>
+                  <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">ماسالا</span>
                   <span class="dotted-leader"></span>
-                  <span class="price-tabular font-extrabold text-[#1E2C3A] text-sm sm:text-base min-w-[40px] text-left shrink-0">۳۷۰</span>
+                  <span class="price-tabular font-extrabold text-[#DFC9A6] text-sm sm:text-base min-w-[40px] text-left shrink-0">۳۷۰</span>
                 </div>
               </div>
               <div class="menu-item-row py-2.5 px-2" data-search="شیر نسکافه">
                 <div class="flex items-baseline justify-between gap-2">
-                  <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">شیر نسکافه</span>
+                  <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">شیر نسکافه</span>
                   <span class="dotted-leader"></span>
-                  <span class="price-tabular font-extrabold text-[#1E2C3A] text-sm sm:text-base min-w-[40px] text-left shrink-0">۳۵۰</span>
+                  <span class="price-tabular font-extrabold text-[#DFC9A6] text-sm sm:text-base min-w-[40px] text-left shrink-0">۳۵۰</span>
                 </div>
               </div>
               <div class="menu-item-row py-2.5 px-2" data-search="ماچا لاته">
                 <div class="flex items-baseline justify-between gap-2">
-                  <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">ماچا لاته</span>
+                  <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">ماچا لاته</span>
                   <span class="dotted-leader"></span>
-                  <span class="price-tabular font-extrabold text-[#1E2C3A] text-sm sm:text-base min-w-[40px] text-left shrink-0">۴۱۰</span>
+                  <span class="price-tabular font-extrabold text-[#DFC9A6] text-sm sm:text-base min-w-[40px] text-left shrink-0">۴۱۰</span>
                 </div>
               </div>
               <div class="menu-item-row py-2.5 px-2" data-search="اوبه لاته کارامل">
                 <div class="flex items-baseline justify-between gap-2">
-                  <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">اوبه لاته کارامل</span>
+                  <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">اوبه لاته کارامل</span>
                   <span class="dotted-leader"></span>
-                  <span class="price-tabular font-extrabold text-[#1E2C3A] text-sm sm:text-base min-w-[40px] text-left shrink-0">۴۱۰</span>
+                  <span class="price-tabular font-extrabold text-[#DFC9A6] text-sm sm:text-base min-w-[40px] text-left shrink-0">۴۱۰</span>
                 </div>
               </div>
             </div>
@@ -903,26 +903,25 @@
 
           <!-- 5. چای (Tea) -->
           <section id="cat5" class="menu-section menu-card rounded-2xl p-5 sm:p-7" data-cat-search="چای tea">
-            <div class="flex items-baseline justify-between pb-3.5 mb-2 border-b-2 border-dashed border-[#6C8EAD]/40">
+            <div class="flex items-baseline justify-between pb-3.5 mb-2 border-b border-dashed border-[#2B5F78]">
               <div>
-                <h2 class="text-xl sm:text-2xl font-extrabold text-[#1E2C3A]">چای</h2>
-                <p class="en-cinzel text-[11px] sm:text-xs tracking-wider text-[#3B5B5C] mt-0.5 uppercase">Tea</p>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-[#EDF5F9]">چای</h2>
+                <p class="en-serif text-xs sm:text-sm tracking-wider text-[#7CAEC5] mt-0.5 uppercase">Tea</p>
               </div>
-              <span class="text-[11px] text-[#5A6F82]">هزار تومان</span>
             </div>
-            <div class="divide-y divide-dashed divide-[#D5E0EA]">
+            <div class="divide-y divide-dashed divide-[#2B5F78]/70">
               <div class="menu-item-row py-2.5 px-2" data-search="چای لیوانی">
                 <div class="flex items-baseline justify-between gap-2">
-                  <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">چای لیوانی</span>
+                  <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">چای لیوانی</span>
                   <span class="dotted-leader"></span>
-                  <span class="price-tabular font-extrabold text-[#1E2C3A] text-sm sm:text-base min-w-[40px] text-left shrink-0">۱۴۰</span>
+                  <span class="price-tabular font-extrabold text-[#DFC9A6] text-sm sm:text-base min-w-[40px] text-left shrink-0">۱۴۰</span>
                 </div>
               </div>
               <div class="menu-item-row py-2.5 px-2" data-search="چای زعفران لیمو">
                 <div class="flex items-baseline justify-between gap-2">
-                  <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">چای زعفران لیمو</span>
+                  <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">چای زعفران لیمو</span>
                   <span class="dotted-leader"></span>
-                  <span class="price-tabular font-extrabold text-[#1E2C3A] text-sm sm:text-base min-w-[40px] text-left shrink-0">۲۰۰</span>
+                  <span class="price-tabular font-extrabold text-[#DFC9A6] text-sm sm:text-base min-w-[40px] text-left shrink-0">۲۰۰</span>
                 </div>
               </div>
             </div>
@@ -931,107 +930,107 @@
 
         <!-- 6. دمنوش (Herbal Tea) - Full-width Vintage Frame with Dual Price Columns -->
         <section id="cat6" class="menu-section lg:col-span-2 vintage-frame rounded-2xl p-6 sm:p-8" data-cat-search="دمنوش herbal tea">
-          <div class="flex flex-wrap items-end justify-between gap-3 pb-4 mb-3 border-b border-[#D5E0EA]">
+          <div class="flex flex-wrap items-end justify-between gap-3 pb-4 mb-3 border-b border-[#2B5F78]">
             <div>
-              <h2 class="text-xl sm:text-2xl font-extrabold text-[#1E2C3A]">دمنوش</h2>
-              <p class="en-cinzel text-[11px] sm:text-xs tracking-wider text-[#3B5B5C] mt-0.5 uppercase">Herbal Tea</p>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-[#EDF5F9]">دمنوش</h2>
+              <p class="en-serif text-xs sm:text-sm tracking-wider text-[#7CAEC5] mt-0.5 uppercase">Herbal Tea</p>
             </div>
             <div class="flex items-center gap-3 sm:gap-5 text-center">
-              <span class="w-[64px] sm:w-[76px] text-xs font-bold text-[#5A6F82]">تک‌نفره</span>
-              <span class="w-[64px] sm:w-[76px] text-xs font-bold text-[#3B5B5C]">دونفره</span>
+              <span class="w-[64px] sm:w-[76px] text-xs font-bold text-[#9FBECF]">تک‌نفره</span>
+              <span class="w-[64px] sm:w-[76px] text-xs font-bold text-[#DFC9A6]">دونفره</span>
             </div>
           </div>
-          <div class="divide-y divide-[#D5E0EA]">
+          <div class="divide-y divide-[#2B5F78]/70">
             <div class="menu-item-row py-2.5 px-2" data-search="دمنوش سیب و انبه">
               <div class="flex items-center justify-between gap-2">
-                <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">دمنوش سیب و انبه</span>
+                <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">دمنوش سیب و انبه</span>
                 <span class="dotted-leader hidden sm:block"></span>
                 <div class="flex items-center gap-3 sm:gap-5 shrink-0 text-center">
-                  <span class="price-tabular w-[64px] sm:w-[76px] py-1 rounded-lg bg-[#EEF3F7] text-[#1E2C3A] text-xs sm:text-sm font-bold">۲۷۰</span>
-                  <span class="price-tabular w-[64px] sm:w-[76px] py-1 rounded-lg bg-[#E6EFEF] border border-[#BDD0D0] text-[#3B5B5C] text-xs sm:text-sm font-extrabold">۳۷۰</span>
+                  <span class="price-tabular w-[64px] sm:w-[76px] py-1 rounded-lg bg-[#0A293A] border border-[#2B5F78] text-[#EDF5F9] text-xs sm:text-sm font-bold">۲۷۰</span>
+                  <span class="price-tabular w-[64px] sm:w-[76px] py-1 rounded-lg bg-[#1C4D66] border border-[#7CAEC5]/45 text-[#DFC9A6] text-xs sm:text-sm font-extrabold">۳۷۰</span>
                 </div>
               </div>
             </div>
             <div class="menu-item-row py-2.5 px-2" data-search="دمنوش بلوبری و توت‌فرنگی">
               <div class="flex items-center justify-between gap-2">
-                <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">دمنوش بلوبری و توت‌فرنگی</span>
+                <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">دمنوش بلوبری و توت‌فرنگی</span>
                 <span class="dotted-leader hidden sm:block"></span>
                 <div class="flex items-center gap-3 sm:gap-5 shrink-0 text-center">
-                  <span class="price-tabular w-[64px] sm:w-[76px] py-1 rounded-lg bg-[#EEF3F7] text-[#1E2C3A] text-xs sm:text-sm font-bold">۲۷۰</span>
-                  <span class="price-tabular w-[64px] sm:w-[76px] py-1 rounded-lg bg-[#E6EFEF] border border-[#BDD0D0] text-[#3B5B5C] text-xs sm:text-sm font-extrabold">۳۷۰</span>
+                  <span class="price-tabular w-[64px] sm:w-[76px] py-1 rounded-lg bg-[#0A293A] border border-[#2B5F78] text-[#EDF5F9] text-xs sm:text-sm font-bold">۲۷۰</span>
+                  <span class="price-tabular w-[64px] sm:w-[76px] py-1 rounded-lg bg-[#1C4D66] border border-[#7CAEC5]/45 text-[#DFC9A6] text-xs sm:text-sm font-extrabold">۳۷۰</span>
                 </div>
               </div>
             </div>
             <div class="menu-item-row py-2.5 px-2" data-search="دمنوش پرتقال و دارچین">
               <div class="flex items-center justify-between gap-2">
-                <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">دمنوش پرتقال و دارچین</span>
+                <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">دمنوش پرتقال و دارچین</span>
                 <span class="dotted-leader hidden sm:block"></span>
                 <div class="flex items-center gap-3 sm:gap-5 shrink-0 text-center">
-                  <span class="price-tabular w-[64px] sm:w-[76px] py-1 rounded-lg bg-[#EEF3F7] text-[#1E2C3A] text-xs sm:text-sm font-bold">۲۷۰</span>
-                  <span class="price-tabular w-[64px] sm:w-[76px] py-1 rounded-lg bg-[#E6EFEF] border border-[#BDD0D0] text-[#3B5B5C] text-xs sm:text-sm font-extrabold">۳۷۰</span>
+                  <span class="price-tabular w-[64px] sm:w-[76px] py-1 rounded-lg bg-[#0A293A] border border-[#2B5F78] text-[#EDF5F9] text-xs sm:text-sm font-bold">۲۷۰</span>
+                  <span class="price-tabular w-[64px] sm:w-[76px] py-1 rounded-lg bg-[#1C4D66] border border-[#7CAEC5]/45 text-[#DFC9A6] text-xs sm:text-sm font-extrabold">۳۷۰</span>
                 </div>
               </div>
             </div>
             <div class="menu-item-row py-2.5 px-2" data-search="دمنوش گلابی، لیمو و نعنا">
               <div class="flex items-center justify-between gap-2">
-                <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">دمنوش گلابی، لیمو و نعنا</span>
+                <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">دمنوش گلابی، لیمو و نعنا</span>
                 <span class="dotted-leader hidden sm:block"></span>
                 <div class="flex items-center gap-3 sm:gap-5 shrink-0 text-center">
-                  <span class="price-tabular w-[64px] sm:w-[76px] py-1 rounded-lg bg-[#EEF3F7] text-[#1E2C3A] text-xs sm:text-sm font-bold">۲۷۰</span>
-                  <span class="price-tabular w-[64px] sm:w-[76px] py-1 rounded-lg bg-[#E6EFEF] border border-[#BDD0D0] text-[#3B5B5C] text-xs sm:text-sm font-extrabold">۳۷۰</span>
+                  <span class="price-tabular w-[64px] sm:w-[76px] py-1 rounded-lg bg-[#0A293A] border border-[#2B5F78] text-[#EDF5F9] text-xs sm:text-sm font-bold">۲۷۰</span>
+                  <span class="price-tabular w-[64px] sm:w-[76px] py-1 rounded-lg bg-[#1C4D66] border border-[#7CAEC5]/45 text-[#DFC9A6] text-xs sm:text-sm font-extrabold">۳۷۰</span>
                 </div>
               </div>
             </div>
             <div class="menu-item-row py-2.5 px-2" data-search="دمنوش انبه و نارگیل">
               <div class="flex items-center justify-between gap-2">
-                <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">دمنوش انبه و نارگیل</span>
+                <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">دمنوش انبه و نارگیل</span>
                 <span class="dotted-leader hidden sm:block"></span>
                 <div class="flex items-center gap-3 sm:gap-5 shrink-0 text-center">
-                  <span class="price-tabular w-[64px] sm:w-[76px] py-1 rounded-lg bg-[#EEF3F7] text-[#1E2C3A] text-xs sm:text-sm font-bold">۲۷۰</span>
-                  <span class="price-tabular w-[64px] sm:w-[76px] py-1 rounded-lg bg-[#E6EFEF] border border-[#BDD0D0] text-[#3B5B5C] text-xs sm:text-sm font-extrabold">۳۷۰</span>
+                  <span class="price-tabular w-[64px] sm:w-[76px] py-1 rounded-lg bg-[#0A293A] border border-[#2B5F78] text-[#EDF5F9] text-xs sm:text-sm font-bold">۲۷۰</span>
+                  <span class="price-tabular w-[64px] sm:w-[76px] py-1 rounded-lg bg-[#1C4D66] border border-[#7CAEC5]/45 text-[#DFC9A6] text-xs sm:text-sm font-extrabold">۳۷۰</span>
                 </div>
               </div>
             </div>
             <div class="menu-item-row py-2.5 px-2" data-search="دمنوش انار و چای ترش">
               <div class="flex items-center justify-between gap-2">
-                <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">دمنوش انار و چای ترش</span>
+                <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">دمنوش انار و چای ترش</span>
                 <span class="dotted-leader hidden sm:block"></span>
                 <div class="flex items-center gap-3 sm:gap-5 shrink-0 text-center">
-                  <span class="price-tabular w-[64px] sm:w-[76px] py-1 rounded-lg bg-[#EEF3F7] text-[#1E2C3A] text-xs sm:text-sm font-bold">۲۷۰</span>
-                  <span class="price-tabular w-[64px] sm:w-[76px] py-1 rounded-lg bg-[#E6EFEF] border border-[#BDD0D0] text-[#3B5B5C] text-xs sm:text-sm font-extrabold">۳۷۰</span>
+                  <span class="price-tabular w-[64px] sm:w-[76px] py-1 rounded-lg bg-[#0A293A] border border-[#2B5F78] text-[#EDF5F9] text-xs sm:text-sm font-bold">۲۷۰</span>
+                  <span class="price-tabular w-[64px] sm:w-[76px] py-1 rounded-lg bg-[#1C4D66] border border-[#7CAEC5]/45 text-[#DFC9A6] text-xs sm:text-sm font-extrabold">۳۷۰</span>
                 </div>
               </div>
             </div>
             <div class="menu-item-row py-2.5 px-2" data-search="دمنوش زنجبیل، دارچین و چای سیاه">
               <div class="flex items-center justify-between gap-2">
-                <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">دمنوش زنجبیل، دارچین و چای سیاه</span>
+                <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">دمنوش زنجبیل، دارچین و چای سیاه</span>
                 <span class="dotted-leader hidden sm:block"></span>
                 <div class="flex items-center gap-3 sm:gap-5 shrink-0 text-center">
-                  <span class="price-tabular w-[64px] sm:w-[76px] py-1 rounded-lg bg-[#EEF3F7] text-[#1E2C3A] text-xs sm:text-sm font-bold">۲۷۰</span>
-                  <span class="price-tabular w-[64px] sm:w-[76px] py-1 rounded-lg bg-[#E6EFEF] border border-[#BDD0D0] text-[#3B5B5C] text-xs sm:text-sm font-extrabold">۳۷۰</span>
+                  <span class="price-tabular w-[64px] sm:w-[76px] py-1 rounded-lg bg-[#0A293A] border border-[#2B5F78] text-[#EDF5F9] text-xs sm:text-sm font-bold">۲۷۰</span>
+                  <span class="price-tabular w-[64px] sm:w-[76px] py-1 rounded-lg bg-[#1C4D66] border border-[#7CAEC5]/45 text-[#DFC9A6] text-xs sm:text-sm font-extrabold">۳۷۰</span>
                 </div>
               </div>
             </div>
             <div class="menu-item-row py-2.5 px-2" data-search="دمنوش آرامش گل گاوزبان و لیموترش">
               <div class="flex items-center justify-between gap-2">
                 <div class="min-w-0">
-                  <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base block">دمنوش آرامش</span>
-                  <span class="text-[11px] text-[#5A6F82] block mt-0.5">گل گاوزبان و لیموترش</span>
+                  <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base block">دمنوش آرامش</span>
+                  <span class="text-[11px] text-[#9FBECF] block mt-0.5">گل گاوزبان و لیموترش</span>
                 </div>
                 <span class="dotted-leader hidden sm:block"></span>
                 <div class="flex items-center gap-3 sm:gap-5 shrink-0 text-center">
-                  <span class="price-tabular w-[64px] sm:w-[76px] py-1 rounded-lg bg-[#EEF3F7] text-[#1E2C3A] text-xs sm:text-sm font-bold">۲۷۰</span>
-                  <span class="price-tabular w-[64px] sm:w-[76px] py-1 rounded-lg bg-[#E6EFEF] border border-[#BDD0D0] text-[#3B5B5C] text-xs sm:text-sm font-extrabold">۳۷۰</span>
+                  <span class="price-tabular w-[64px] sm:w-[76px] py-1 rounded-lg bg-[#0A293A] border border-[#2B5F78] text-[#EDF5F9] text-xs sm:text-sm font-bold">۲۷۰</span>
+                  <span class="price-tabular w-[64px] sm:w-[76px] py-1 rounded-lg bg-[#1C4D66] border border-[#7CAEC5]/45 text-[#DFC9A6] text-xs sm:text-sm font-extrabold">۳۷۰</span>
                 </div>
               </div>
             </div>
             <div class="menu-item-row py-2.5 px-2" data-search="دمنوش مراکشی">
               <div class="flex items-center justify-between gap-2">
-                <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">دمنوش مراکشی</span>
+                <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">دمنوش مراکشی</span>
                 <span class="dotted-leader hidden sm:block"></span>
                 <div class="flex items-center gap-3 sm:gap-5 shrink-0 text-center">
-                  <span class="price-tabular w-[64px] sm:w-[76px] py-1 rounded-lg bg-[#EEF3F7] text-[#1E2C3A] text-xs sm:text-sm font-bold">۲۷۰</span>
-                  <span class="price-tabular w-[64px] sm:w-[76px] py-1 rounded-lg bg-[#E6EFEF] border border-[#BDD0D0] text-[#3B5B5C] text-xs sm:text-sm font-extrabold">۳۷۰</span>
+                  <span class="price-tabular w-[64px] sm:w-[76px] py-1 rounded-lg bg-[#0A293A] border border-[#2B5F78] text-[#EDF5F9] text-xs sm:text-sm font-bold">۲۷۰</span>
+                  <span class="price-tabular w-[64px] sm:w-[76px] py-1 rounded-lg bg-[#1C4D66] border border-[#7CAEC5]/45 text-[#DFC9A6] text-xs sm:text-sm font-extrabold">۳۷۰</span>
                 </div>
               </div>
             </div>
@@ -1040,54 +1039,53 @@
 
         <!-- 7. خنک‌نوش (Cold Drinks) -->
         <section id="cat7" class="menu-section menu-card rounded-2xl p-5 sm:p-7" data-cat-search="خنک‌نوش خنک نوش cold drinks">
-          <div class="flex items-baseline justify-between pb-3.5 mb-2 border-b-2 border-dashed border-[#6C8EAD]/40">
+          <div class="flex items-baseline justify-between pb-3.5 mb-2 border-b border-dashed border-[#2B5F78]">
             <div>
-              <h2 class="text-xl sm:text-2xl font-extrabold text-[#1E2C3A]">خنک‌نوش</h2>
-              <p class="en-cinzel text-[11px] sm:text-xs tracking-wider text-[#3B5B5C] mt-0.5 uppercase">Cold Drinks</p>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-[#EDF5F9]">خنک‌نوش</h2>
+              <p class="en-serif text-xs sm:text-sm tracking-wider text-[#7CAEC5] mt-0.5 uppercase">Cold Drinks</p>
             </div>
-            <span class="text-[11px] text-[#5A6F82]">هزار تومان</span>
           </div>
-          <div class="divide-y divide-dashed divide-[#D5E0EA]">
+          <div class="divide-y divide-dashed divide-[#2B5F78]/70">
             <div class="menu-item-row py-2.5 px-2" data-search="لیموناد">
               <div class="flex items-baseline justify-between gap-2">
-                <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">لیموناد</span>
+                <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">لیموناد</span>
                 <span class="dotted-leader"></span>
-                <span class="price-tabular font-extrabold text-[#1E2C3A] text-sm sm:text-base min-w-[40px] text-left shrink-0">۳۹۰</span>
+                <span class="price-tabular font-extrabold text-[#DFC9A6] text-sm sm:text-base min-w-[40px] text-left shrink-0">۳۹۰</span>
               </div>
             </div>
             <div class="menu-item-row py-2.5 px-2" data-search="موهیتو">
               <div class="flex items-baseline justify-between gap-2">
-                <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">موهیتو</span>
+                <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">موهیتو</span>
                 <span class="dotted-leader"></span>
-                <span class="price-tabular font-extrabold text-[#1E2C3A] text-sm sm:text-base min-w-[40px] text-left shrink-0">۳۹۰</span>
+                <span class="price-tabular font-extrabold text-[#DFC9A6] text-sm sm:text-base min-w-[40px] text-left shrink-0">۳۹۰</span>
               </div>
             </div>
             <div class="menu-item-row py-2.5 px-2" data-search="لایم چری">
               <div class="flex items-baseline justify-between gap-2">
-                <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">لایم چری</span>
+                <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">لایم چری</span>
                 <span class="dotted-leader"></span>
-                <span class="price-tabular font-extrabold text-[#1E2C3A] text-sm sm:text-base min-w-[40px] text-left shrink-0">۳۹۰</span>
+                <span class="price-tabular font-extrabold text-[#DFC9A6] text-sm sm:text-base min-w-[40px] text-left shrink-0">۳۹۰</span>
               </div>
             </div>
             <div class="menu-item-row py-2.5 px-2" data-search="رد موهیتو">
               <div class="flex items-baseline justify-between gap-2">
-                <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">رد موهیتو</span>
+                <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">رد موهیتو</span>
                 <span class="dotted-leader"></span>
-                <span class="price-tabular font-extrabold text-[#1E2C3A] text-sm sm:text-base min-w-[40px] text-left shrink-0">۳۹۰</span>
+                <span class="price-tabular font-extrabold text-[#DFC9A6] text-sm sm:text-base min-w-[40px] text-left shrink-0">۳۹۰</span>
               </div>
             </div>
             <div class="menu-item-row py-2.5 px-2" data-search="آب پرتقال">
               <div class="flex items-baseline justify-between gap-2">
-                <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">آب پرتقال</span>
+                <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">آب پرتقال</span>
                 <span class="dotted-leader"></span>
-                <span class="price-tabular font-extrabold text-[#1E2C3A] text-sm sm:text-base min-w-[40px] text-left shrink-0">۴۴۰</span>
+                <span class="price-tabular font-extrabold text-[#DFC9A6] text-sm sm:text-base min-w-[40px] text-left shrink-0">۴۴۰</span>
               </div>
             </div>
             <div class="menu-item-row py-2.5 px-2" data-search="آیس تی">
               <div class="flex items-baseline justify-between gap-2">
-                <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">آیس تی</span>
+                <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">آیس تی</span>
                 <span class="dotted-leader"></span>
-                <span class="price-tabular font-extrabold text-[#1E2C3A] text-sm sm:text-base min-w-[40px] text-left shrink-0">۳۹۰</span>
+                <span class="price-tabular font-extrabold text-[#DFC9A6] text-sm sm:text-base min-w-[40px] text-left shrink-0">۳۹۰</span>
               </div>
             </div>
           </div>
@@ -1095,33 +1093,32 @@
 
         <!-- 8. اسموتی (Smoothie) -->
         <section id="cat8" class="menu-section menu-card rounded-2xl p-5 sm:p-7" data-cat-search="اسموتی smoothie">
-          <div class="flex items-baseline justify-between pb-3.5 mb-2 border-b-2 border-dashed border-[#6C8EAD]/40">
+          <div class="flex items-baseline justify-between pb-3.5 mb-2 border-b border-dashed border-[#2B5F78]">
             <div>
-              <h2 class="text-xl sm:text-2xl font-extrabold text-[#1E2C3A]">اسموتی</h2>
-              <p class="en-cinzel text-[11px] sm:text-xs tracking-wider text-[#3B5B5C] mt-0.5 uppercase">Smoothie</p>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-[#EDF5F9]">اسموتی</h2>
+              <p class="en-serif text-xs sm:text-sm tracking-wider text-[#7CAEC5] mt-0.5 uppercase">Smoothie</p>
             </div>
-            <span class="text-[11px] text-[#5A6F82]">هزار تومان</span>
           </div>
-          <div class="divide-y divide-dashed divide-[#D5E0EA]">
+          <div class="divide-y divide-dashed divide-[#2B5F78]/70">
             <div class="menu-item-row py-2.5 px-2" data-search="ملونا رز">
               <div class="flex items-baseline justify-between gap-2">
-                <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">ملونا رز</span>
+                <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">ملونا رز</span>
                 <span class="dotted-leader"></span>
-                <span class="price-tabular font-extrabold text-[#1E2C3A] text-sm sm:text-base min-w-[40px] text-left shrink-0">۳۸۰</span>
+                <span class="price-tabular font-extrabold text-[#DFC9A6] text-sm sm:text-base min-w-[40px] text-left shrink-0">۳۸۰</span>
               </div>
             </div>
             <div class="menu-item-row py-2.5 px-2" data-search="گرین میکس">
               <div class="flex items-baseline justify-between gap-2">
-                <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">گرین میکس</span>
+                <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">گرین میکس</span>
                 <span class="dotted-leader"></span>
-                <span class="price-tabular font-extrabold text-[#1E2C3A] text-sm sm:text-base min-w-[40px] text-left shrink-0">۴۲۰</span>
+                <span class="price-tabular font-extrabold text-[#DFC9A6] text-sm sm:text-base min-w-[40px] text-left shrink-0">۴۲۰</span>
               </div>
             </div>
             <div class="menu-item-row py-2.5 px-2" data-search="بری میکس">
               <div class="flex items-baseline justify-between gap-2">
-                <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">بری میکس</span>
+                <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">بری میکس</span>
                 <span class="dotted-leader"></span>
-                <span class="price-tabular font-extrabold text-[#1E2C3A] text-sm sm:text-base min-w-[40px] text-left shrink-0">۴۲۰</span>
+                <span class="price-tabular font-extrabold text-[#DFC9A6] text-sm sm:text-base min-w-[40px] text-left shrink-0">۴۲۰</span>
               </div>
             </div>
           </div>
@@ -1129,47 +1126,46 @@
 
         <!-- 9. میلک‌شیک (Milk Shake) -->
         <section id="cat9" class="menu-section menu-card rounded-2xl p-5 sm:p-7" data-cat-search="میلک‌شیک میلک شیک milk shake">
-          <div class="flex items-baseline justify-between pb-3.5 mb-2 border-b-2 border-dashed border-[#6C8EAD]/40">
+          <div class="flex items-baseline justify-between pb-3.5 mb-2 border-b border-dashed border-[#2B5F78]">
             <div>
-              <h2 class="text-xl sm:text-2xl font-extrabold text-[#1E2C3A]">میلک‌شیک</h2>
-              <p class="en-cinzel text-[11px] sm:text-xs tracking-wider text-[#3B5B5C] mt-0.5 uppercase">Milk Shake</p>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-[#EDF5F9]">میلک‌شیک</h2>
+              <p class="en-serif text-xs sm:text-sm tracking-wider text-[#7CAEC5] mt-0.5 uppercase">Milk Shake</p>
             </div>
-            <span class="text-[11px] text-[#5A6F82]">هزار تومان</span>
           </div>
-          <div class="divide-y divide-dashed divide-[#D5E0EA]">
+          <div class="divide-y divide-dashed divide-[#2B5F78]/70">
             <div class="menu-item-row py-2.5 px-2" data-search="شیک قهوه شکلات">
               <div class="flex items-baseline justify-between gap-2">
-                <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">شیک قهوه شکلات</span>
+                <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">شیک قهوه شکلات</span>
                 <span class="dotted-leader"></span>
-                <span class="price-tabular font-extrabold text-[#1E2C3A] text-sm sm:text-base min-w-[40px] text-left shrink-0">۴۲۰</span>
+                <span class="price-tabular font-extrabold text-[#DFC9A6] text-sm sm:text-base min-w-[40px] text-left shrink-0">۴۲۰</span>
               </div>
             </div>
             <div class="menu-item-row py-2.5 px-2" data-search="شیک اسپرسو">
               <div class="flex items-baseline justify-between gap-2">
-                <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">شیک اسپرسو</span>
+                <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">شیک اسپرسو</span>
                 <span class="dotted-leader"></span>
-                <span class="price-tabular font-extrabold text-[#1E2C3A] text-sm sm:text-base min-w-[40px] text-left shrink-0">۴۲۰</span>
+                <span class="price-tabular font-extrabold text-[#DFC9A6] text-sm sm:text-base min-w-[40px] text-left shrink-0">۴۲۰</span>
               </div>
             </div>
             <div class="menu-item-row py-2.5 px-2" data-search="شیک نوتلا">
               <div class="flex items-baseline justify-between gap-2">
-                <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">شیک نوتلا</span>
+                <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">شیک نوتلا</span>
                 <span class="dotted-leader"></span>
-                <span class="price-tabular font-extrabold text-[#1E2C3A] text-sm sm:text-base min-w-[40px] text-left shrink-0">۵۴۰</span>
+                <span class="price-tabular font-extrabold text-[#DFC9A6] text-sm sm:text-base min-w-[40px] text-left shrink-0">۵۴۰</span>
               </div>
             </div>
             <div class="menu-item-row py-2.5 px-2" data-search="شیک لوتوس">
               <div class="flex items-baseline justify-between gap-2">
-                <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">شیک لوتوس</span>
+                <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">شیک لوتوس</span>
                 <span class="dotted-leader"></span>
-                <span class="price-tabular font-extrabold text-[#1E2C3A] text-sm sm:text-base min-w-[40px] text-left shrink-0">۴۵۰</span>
+                <span class="price-tabular font-extrabold text-[#DFC9A6] text-sm sm:text-base min-w-[40px] text-left shrink-0">۴۵۰</span>
               </div>
             </div>
             <div class="menu-item-row py-2.5 px-2" data-search="شیک توت‌فرنگی">
               <div class="flex items-baseline justify-between gap-2">
-                <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">شیک توت‌فرنگی</span>
+                <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">شیک توت‌فرنگی</span>
                 <span class="dotted-leader"></span>
-                <span class="price-tabular font-extrabold text-[#1E2C3A] text-sm sm:text-base min-w-[40px] text-left shrink-0">۴۵۰</span>
+                <span class="price-tabular font-extrabold text-[#DFC9A6] text-sm sm:text-base min-w-[40px] text-left shrink-0">۴۵۰</span>
               </div>
             </div>
           </div>
@@ -1177,47 +1173,47 @@
 
         <!-- 10. کیک و دسر (Desserts & Bakery) -->
         <section id="cat10" class="menu-section menu-card rounded-2xl p-5 sm:p-7" data-cat-search="کیک و دسر desserts bakery">
-          <div class="flex items-start justify-between gap-2 pb-3.5 mb-2 border-b border-[#D5E0EA]">
+          <div class="flex items-start justify-between gap-2 pb-3.5 mb-2 border-b border-[#2B5F78]">
             <div>
-              <h2 class="text-xl sm:text-2xl font-extrabold text-[#1E2C3A]">کیک و دسر</h2>
-              <p class="en-cinzel text-[11px] sm:text-xs tracking-wider text-[#3B5B5C] mt-0.5 uppercase">Desserts &amp; Bakery</p>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-[#EDF5F9]">کیک و دسر</h2>
+              <p class="en-serif text-xs sm:text-sm tracking-wider text-[#7CAEC5] mt-0.5 uppercase">Desserts &amp; Bakery</p>
             </div>
-            <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-[#E6EFEF] text-[#3B5B5C]">پخت روز</span>
+            <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-[#0A293A] border border-[#2B5F78] text-[#9FBECF]">پخت روز</span>
           </div>
-          <div class="divide-y divide-[#D5E0EA]">
+          <div class="divide-y divide-[#2B5F78]/70">
             <div class="menu-item-row py-2.5 px-2" data-search="چاکلت برگر">
               <div class="flex items-baseline justify-between gap-2">
-                <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">چاکلت برگر</span>
+                <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">چاکلت برگر</span>
                 <span class="dotted-leader"></span>
-                <span class="price-tabular font-extrabold text-[#8C765C] text-sm sm:text-base min-w-[40px] text-left shrink-0">۷۹۰</span>
+                <span class="price-tabular font-extrabold text-[#DFC9A6] text-sm sm:text-base min-w-[40px] text-left shrink-0">۷۹۰</span>
               </div>
             </div>
             <div class="menu-item-row py-2.5 px-2" data-search="کیک روز">
               <div class="flex items-baseline justify-between gap-2">
-                <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">کیک روز</span>
+                <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">کیک روز</span>
                 <span class="dotted-leader"></span>
-                <span class="price-tabular font-extrabold text-[#8C765C] text-sm sm:text-base min-w-[40px] text-left shrink-0">۳۹۰</span>
+                <span class="price-tabular font-extrabold text-[#DFC9A6] text-sm sm:text-base min-w-[40px] text-left shrink-0">۳۹۰</span>
               </div>
             </div>
             <div class="menu-item-row py-2.5 px-2" data-search="دسر شکلاتی">
               <div class="flex items-baseline justify-between gap-2">
-                <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">دسر شکلاتی</span>
+                <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">دسر شکلاتی</span>
                 <span class="dotted-leader"></span>
-                <span class="price-tabular font-extrabold text-[#8C765C] text-sm sm:text-base min-w-[40px] text-left shrink-0">۴۲۰</span>
+                <span class="price-tabular font-extrabold text-[#DFC9A6] text-sm sm:text-base min-w-[40px] text-left shrink-0">۴۲۰</span>
               </div>
             </div>
             <div class="menu-item-row py-2.5 px-2" data-search="دسر تیرامیسو">
               <div class="flex items-baseline justify-between gap-2">
-                <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">دسر تیرامیسو</span>
+                <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">دسر تیرامیسو</span>
                 <span class="dotted-leader"></span>
-                <span class="price-tabular font-extrabold text-[#8C765C] text-sm sm:text-base min-w-[40px] text-left shrink-0">۴۲۰</span>
+                <span class="price-tabular font-extrabold text-[#DFC9A6] text-sm sm:text-base min-w-[40px] text-left shrink-0">۴۲۰</span>
               </div>
             </div>
             <div class="menu-item-row py-2.5 px-2" data-search="دسر روز">
               <div class="flex items-baseline justify-between gap-2">
-                <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">دسر روز</span>
+                <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">دسر روز</span>
                 <span class="dotted-leader"></span>
-                <span class="price-tabular font-extrabold text-[#8C765C] text-sm sm:text-base min-w-[40px] text-left shrink-0">۴۲۰</span>
+                <span class="price-tabular font-extrabold text-[#DFC9A6] text-sm sm:text-base min-w-[40px] text-left shrink-0">۴۲۰</span>
               </div>
             </div>
           </div>
@@ -1225,26 +1221,26 @@
 
         <!-- 11. صبحانه (Breakfast) -->
         <section id="cat11" class="menu-section menu-card rounded-2xl p-5 sm:p-7" data-cat-search="صبحانه breakfast">
-          <div class="flex items-start justify-between gap-2 pb-3.5 mb-2 border-b border-[#D5E0EA]">
+          <div class="flex items-start justify-between gap-2 pb-3.5 mb-2 border-b border-[#2B5F78]">
             <div>
-              <h2 class="text-xl sm:text-2xl font-extrabold text-[#1E2C3A]">صبحانه</h2>
-              <p class="en-cinzel text-[11px] sm:text-xs tracking-wider text-[#3B5B5C] mt-0.5 uppercase">Breakfast</p>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-[#EDF5F9]">صبحانه</h2>
+              <p class="en-serif text-xs sm:text-sm tracking-wider text-[#7CAEC5] mt-0.5 uppercase">Breakfast</p>
             </div>
-            <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-[#E6EFEF] text-[#3B5B5C]">سرو صبحگاهی</span>
+            <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-[#0A293A] border border-[#2B5F78] text-[#9FBECF]">سرو صبحگاهی</span>
           </div>
-          <div class="divide-y divide-[#D5E0EA]">
+          <div class="divide-y divide-[#2B5F78]/70">
             <div class="menu-item-row py-2.5 px-2" data-search="نیمرو">
               <div class="flex items-baseline justify-between gap-2">
-                <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">نیمرو</span>
+                <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">نیمرو</span>
                 <span class="dotted-leader"></span>
-                <span class="price-tabular font-extrabold text-[#8C765C] text-sm sm:text-base min-w-[40px] text-left shrink-0">۲۲۰</span>
+                <span class="price-tabular font-extrabold text-[#DFC9A6] text-sm sm:text-base min-w-[40px] text-left shrink-0">۲۲۰</span>
               </div>
             </div>
             <div class="menu-item-row py-2.5 px-2" data-search="املت ایرانی">
               <div class="flex items-baseline justify-between gap-2">
-                <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">املت ایرانی</span>
+                <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">املت ایرانی</span>
                 <span class="dotted-leader"></span>
-                <span class="price-tabular font-extrabold text-[#8C765C] text-sm sm:text-base min-w-[40px] text-left shrink-0">۳۲۰</span>
+                <span class="price-tabular font-extrabold text-[#DFC9A6] text-sm sm:text-base min-w-[40px] text-left shrink-0">۳۲۰</span>
               </div>
             </div>
           </div>
@@ -1252,76 +1248,76 @@
 
         <!-- 12. عصرانه (Afternoon Menu) -->
         <section id="cat12" class="menu-section menu-card rounded-2xl p-5 sm:p-7" data-cat-search="عصرانه afternoon menu">
-          <div class="flex items-start justify-between gap-2 pb-3.5 mb-2 border-b border-[#D5E0EA]">
+          <div class="flex items-start justify-between gap-2 pb-3.5 mb-2 border-b border-[#2B5F78]">
             <div>
-              <h2 class="text-xl sm:text-2xl font-extrabold text-[#1E2C3A]">عصرانه</h2>
-              <p class="en-cinzel text-[11px] sm:text-xs tracking-wider text-[#3B5B5C] mt-0.5 uppercase">Afternoon Menu</p>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-[#EDF5F9]">عصرانه</h2>
+              <p class="en-serif text-xs sm:text-sm tracking-wider text-[#7CAEC5] mt-0.5 uppercase">Afternoon Menu</p>
             </div>
-            <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-[#E6EFEF] text-[#3B5B5C]">آشپزخانه الوین</span>
+            <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-[#0A293A] border border-[#2B5F78] text-[#9FBECF]">آشپزخانه الوین</span>
           </div>
-          <div class="divide-y divide-[#D5E0EA]">
+          <div class="divide-y divide-[#2B5F78]/70">
             <div class="menu-item-row py-2.5 px-2" data-search="سیب‌زمینی با سس آلفردو">
               <div class="flex items-baseline justify-between gap-2">
-                <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">سیب‌زمینی با سس آلفردو</span>
+                <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">سیب‌زمینی با سس آلفردو</span>
                 <span class="dotted-leader"></span>
-                <span class="price-tabular font-extrabold text-[#8C765C] text-sm sm:text-base min-w-[40px] text-left shrink-0">۵۸۰</span>
+                <span class="price-tabular font-extrabold text-[#DFC9A6] text-sm sm:text-base min-w-[40px] text-left shrink-0">۵۸۰</span>
               </div>
             </div>
             <div class="menu-item-row py-2.5 px-2" data-search="سیب‌زمینی دیپ چدار">
               <div class="flex items-baseline justify-between gap-2">
-                <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">سیب‌زمینی دیپ چدار</span>
+                <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">سیب‌زمینی دیپ چدار</span>
                 <span class="dotted-leader"></span>
-                <span class="price-tabular font-extrabold text-[#8C765C] text-sm sm:text-base min-w-[40px] text-left shrink-0">۵۵۰</span>
+                <span class="price-tabular font-extrabold text-[#DFC9A6] text-sm sm:text-base min-w-[40px] text-left shrink-0">۵۵۰</span>
               </div>
             </div>
             <div class="menu-item-row py-2.5 px-2" data-search="پاستا آلفردو">
               <div class="flex items-baseline justify-between gap-2">
-                <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">پاستا آلفردو</span>
+                <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">پاستا آلفردو</span>
                 <span class="dotted-leader"></span>
-                <span class="price-tabular font-extrabold text-[#8C765C] text-sm sm:text-base min-w-[40px] text-left shrink-0">۶۸۰</span>
+                <span class="price-tabular font-extrabold text-[#DFC9A6] text-sm sm:text-base min-w-[40px] text-left shrink-0">۶۸۰</span>
               </div>
             </div>
             <div class="menu-item-row py-2.5 px-2" data-search="چیپس پنیر ویژه">
               <div class="flex items-baseline justify-between gap-2">
-                <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">چیپس پنیر ویژه</span>
+                <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">چیپس پنیر ویژه</span>
                 <span class="dotted-leader"></span>
-                <span class="price-tabular font-extrabold text-[#8C765C] text-sm sm:text-base min-w-[40px] text-left shrink-0">۵۵۰</span>
+                <span class="price-tabular font-extrabold text-[#DFC9A6] text-sm sm:text-base min-w-[40px] text-left shrink-0">۵۵۰</span>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- 13. آیتم‌های اکونومی (Economy Items) - Distinguished Frosted-Pine Winter Card -->
+        <!-- 13. آیتم‌های اکونومی (Economy Items) - Deepest Abyssal Navy Card -->
         <section id="cat13" class="menu-section lg:col-span-2 economy-frame rounded-2xl p-6 sm:p-8" data-cat-search="آیتم‌های اکونومی economy items">
-          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-[#BDD0D0]">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-[#B59B74]/45">
             <div>
-              <h2 class="text-xl sm:text-2xl font-extrabold text-[#1E2C3A]">آیتم‌های اکونومی</h2>
-              <p class="en-cinzel text-[11px] sm:text-xs tracking-wider text-[#8C765C] mt-0.5 uppercase">Economy Items</p>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-[#EDF5F9]">آیتم‌های اکونومی</h2>
+              <p class="en-serif text-xs sm:text-sm tracking-wider text-[#DFC9A6] mt-0.5 uppercase">Economy Items</p>
             </div>
-            <span class="px-3.5 py-1 rounded-full text-xs font-bold bg-[#3B5B5C] text-[#FAFBFD]">
+            <span class="px-3.5 py-1 rounded-full text-xs font-bold bg-[#B59B74] text-[#061A26]">
               پیشنهاد به‌صرفه
             </span>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <div class="menu-item-row p-3.5 rounded-xl bg-[#FAFBFD] border border-[#D5E0EA] flex items-baseline justify-between gap-2" data-search="دسر شکلاتی + چای لیوانی">
-              <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">دسر شکلاتی + چای لیوانی</span>
-              <span class="dotted-leader"></span>
-              <span class="price-tabular font-extrabold text-[#3B5B5C] text-base shrink-0">۵۲۰</span>
+            <div class="menu-item-row economy-item-row p-3.5 bg-[#0B2A3C] border border-[#B59B74]/40 flex items-baseline justify-between gap-2" data-search="دسر شکلاتی + چای لیوانی">
+              <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">دسر شکلاتی + چای لیوانی</span>
+              <span class="dotted-leader" style="border-bottom-color: rgba(223, 201, 166, 0.38);"></span>
+              <span class="price-tabular font-extrabold text-[#DFC9A6] text-base shrink-0">۵۲۰</span>
             </div>
-            <div class="menu-item-row p-3.5 rounded-xl bg-[#FAFBFD] border border-[#D5E0EA] flex items-baseline justify-between gap-2" data-search="دسر تیرامیسو + چای لیوانی">
-              <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">دسر تیرامیسو + چای لیوانی</span>
-              <span class="dotted-leader"></span>
-              <span class="price-tabular font-extrabold text-[#3B5B5C] text-base shrink-0">۵۲۰</span>
+            <div class="menu-item-row economy-item-row p-3.5 bg-[#0B2A3C] border border-[#B59B74]/40 flex items-baseline justify-between gap-2" data-search="دسر تیرامیسو + چای لیوانی">
+              <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">دسر تیرامیسو + چای لیوانی</span>
+              <span class="dotted-leader" style="border-bottom-color: rgba(223, 201, 166, 0.38);"></span>
+              <span class="price-tabular font-extrabold text-[#DFC9A6] text-base shrink-0">۵۲۰</span>
             </div>
-            <div class="menu-item-row p-3.5 rounded-xl bg-[#FAFBFD] border border-[#D5E0EA] flex items-baseline justify-between gap-2" data-search="دسر روز + چای لیوانی">
-              <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">دسر روز + چای لیوانی</span>
-              <span class="dotted-leader"></span>
-              <span class="price-tabular font-extrabold text-[#3B5B5C] text-base shrink-0">۵۲۰</span>
+            <div class="menu-item-row economy-item-row p-3.5 bg-[#0B2A3C] border border-[#B59B74]/40 flex items-baseline justify-between gap-2" data-search="دسر روز + چای لیوانی">
+              <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">دسر روز + چای لیوانی</span>
+              <span class="dotted-leader" style="border-bottom-color: rgba(223, 201, 166, 0.38);"></span>
+              <span class="price-tabular font-extrabold text-[#DFC9A6] text-base shrink-0">۵۲۰</span>
             </div>
-            <div class="menu-item-row p-3.5 rounded-xl bg-[#FAFBFD] border border-[#D5E0EA] flex items-baseline justify-between gap-2" data-search="دسر روز + آمریکانو بلند">
-              <span class="font-semibold text-[#1E2C3A] text-sm sm:text-base">دسر روز + آمریکانو بلند</span>
-              <span class="dotted-leader"></span>
-              <span class="price-tabular font-extrabold text-[#3B5B5C] text-base shrink-0">۵۲۰</span>
+            <div class="menu-item-row economy-item-row p-3.5 bg-[#0B2A3C] border border-[#B59B74]/40 flex items-baseline justify-between gap-2" data-search="دسر روز + آمریکانو بلند">
+              <span class="font-semibold text-[#EDF5F9] text-sm sm:text-base">دسر روز + آمریکانو بلند</span>
+              <span class="dotted-leader" style="border-bottom-color: rgba(223, 201, 166, 0.38);"></span>
+              <span class="price-tabular font-extrabold text-[#DFC9A6] text-base shrink-0">۵۲۰</span>
             </div>
           </div>
         </section>
@@ -1330,62 +1326,49 @@
 
       <!-- Empty Search State -->
       <div id="emptyState" class="hidden menu-card rounded-2xl p-12 text-center mt-6">
-        <p class="text-base sm:text-lg font-bold text-[#1E2C3A] mb-1.5">موردی یافت نشد</p>
-        <p class="text-xs sm:text-sm text-[#5A6F82]">لطفاً عبارت دیگری را جستجو کنید یا جستجو را پاک نمایید.</p>
+        <p class="text-base sm:text-lg font-bold text-[#EDF5F9] mb-1.5">موردی یافت نشد</p>
+        <p class="text-xs sm:text-sm text-[#9FBECF]">لطفاً عبارت دیگری را جستجو کنید یا جستجو را پاک نمایید.</p>
       </div>
     </div>
   </main>
 
-  <!-- ================= MINIMAL MATTE WINTER FOOTER ================= -->
-  <footer class="border-t border-[#D5E0EA] bg-[#FAFBFD] py-8 mt-6 relative z-10">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center space-y-2.5">
+  <!-- ================= MINIMAL MATTE OCEAN FOOTER ================= -->
+  <footer class="border-t border-[#235269] bg-[#0A293A] py-8 mt-6 relative z-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center">
       <div class="flex items-center justify-center gap-3">
-        <span class="h-px w-8 sm:w-12 bg-[#6C8EAD]/50"></span>
-        <svg class="w-4 h-4 text-[#6C8EAD]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="12" y1="2" x2="12" y2="22" />
-          <line x1="2" y1="12" x2="22" y2="12" />
-          <line x1="4.93" y1="4.93" x2="19.07" y2="19.07" />
-          <line x1="19.07" y1="4.93" x2="4.93" y2="19.07" />
-        </svg>
-        <span class="text-sm sm:text-base font-bold text-[#1E2D38]">کافه الوین <span class="text-[#6C8EAD] mx-1">|</span> منوی دیجیتال زمستانی</span>
-        <svg class="w-4 h-4 text-[#6C8EAD]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="12" y1="2" x2="12" y2="22" />
-          <line x1="2" y1="12" x2="22" y2="12" />
-          <line x1="4.93" y1="4.93" x2="19.07" y2="19.07" />
-          <line x1="19.07" y1="4.93" x2="4.93" y2="19.07" />
-        </svg>
-        <span class="h-px w-8 sm:w-12 bg-[#6C8EAD]/50"></span>
+        <span class="h-px w-8 sm:w-12 bg-[#7CAEC5]/45"></span>
+        <span class="text-sm sm:text-base font-bold text-[#EDF5F9]">کافه الوین <span class="text-[#DFC9A6] mx-1">|</span> تجربه‌ای متفاوت از طعم و آرامش</span>
+        <span class="h-px w-8 sm:w-12 bg-[#7CAEC5]/45"></span>
       </div>
-      <p class="text-xs text-[#5A6D7C]">قیمت‌ها به هزار تومان</p>
     </div>
   </footer>
 
-  <!-- ================= FLOATING CONTROLS: SNOW TOGGLE & BACK-TO-TOP ================= -->
-  <div class="fixed bottom-5 left-5 z-40 flex items-center gap-2.5">
-    <button
-      id="snowToggleBtn"
-      type="button"
-      title="توقف یا ادامه بارش برف"
-      aria-label="توقف یا ادامه بارش برف"
-      aria-pressed="true"
-      class="w-11 h-11 rounded-full bg-[#FAFBFD] text-[#3B5B5C] border border-[#D5E0EA] shadow-sm flex items-center justify-center hover:bg-[#E6EFEF] transition-colors text-lg leading-none"
-    >
-      ❄
-    </button>
+  <!-- ================= FLOATING CONTROLS: SNOW TOGGLE (LEFT) & BACK-TO-TOP (RIGHT) ================= -->
+  <button
+    id="snowToggleBtn"
+    type="button"
+    title="توقف یا ادامه بارش برف"
+    aria-label="توقف یا ادامه بارش برف"
+    aria-pressed="true"
+    style="z-index: 10000;"
+    class="fixed bottom-5 left-5 w-11 h-11 rounded-full bg-[#0E364B] text-[#EDF5F9] border border-[#7CAEC5]/60 shadow-lg flex items-center justify-center hover:bg-[#1A4B64] transition-colors text-lg leading-none"
+  >
+    ❄
+  </button>
 
-    <button
-      id="backToTopBtn"
-      type="button"
-      class="hidden w-11 h-11 rounded-full bg-[#3B5B5C] text-[#FAFBFD] border border-[#FAFBFD]/40 shadow-md items-center justify-center hover:bg-[#314c4d] transition-colors"
-      aria-label="بازگشت به بالا"
-    >
-      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-        <path d="m18 15-6-6-6 6" />
-      </svg>
-    </button>
-  </div>
+  <button
+    id="backToTopBtn"
+    type="button"
+    style="z-index: 10000;"
+    class="hidden fixed bottom-5 right-5 w-11 h-11 rounded-full bg-[#0E364B] text-[#EDF5F9] border border-[#7CAEC5]/60 shadow-lg items-center justify-center hover:bg-[#1A4B64] transition-colors"
+    aria-label="بازگشت به بالا"
+  >
+    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m18 15-6-6-6 6" />
+    </svg>
+  </button>
 
-  <!-- ================= LIGHTWEIGHT INTERACTION & SNOWFALL SCRIPT (60FPS) ================= -->
+  <!-- ================= LIGHTWEIGHT INTERACTION & 60FPS SNOWFALL SCRIPT ================= -->
   <script>
     (function () {
       const stickyNav = document.getElementById('stickyNav');
@@ -1402,7 +1385,7 @@
       let isManualScrolling = false;
       let manualScrollTimer = null;
 
-      // 1. Highlight active pill and gently center it horizontally using scrollLeft only
+      // 1. Highlight active pill and smoothly center it horizontally using scrollLeft only
       function setActivePill(id) {
         if (activeId === id) return;
         activeId = id;
@@ -1416,7 +1399,7 @@
 
         if (activeEl) {
           const targetLeft = activeEl.offsetLeft - (categoryPills.clientWidth / 2) + (activeEl.clientWidth / 2);
-          categoryPills.scrollLeft = targetLeft;
+          categoryPills.scrollTo({ left: targetLeft, behavior: 'smooth' });
         }
       }
 
@@ -1457,31 +1440,41 @@
         spyObserver.observe(sec);
       });
 
-      // 4. Lightweight IntersectionObserver for Back-to-Top button
+      // 4. Lightweight IntersectionObserver for Back-to-Top button (no window scroll listener)
       const topObserver = new IntersectionObserver(function (entries) {
         const isHeroVisible = entries[0].isIntersecting;
         backToTopBtn.classList.toggle('hidden', isHeroVisible);
         backToTopBtn.classList.toggle('flex', !isHeroVisible);
       }, { threshold: 0 });
 
-      topObserver.observe(topHeader);
+      if (topHeader) {
+        topObserver.observe(topHeader);
+      }
 
       backToTopBtn.addEventListener('click', function () {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
 
-      // 5. Instant Direct DOM Search Filter (CSS hidden toggle, zero DOM reconstruction)
+      // 5. Instant Direct DOM Search Filter with Persian/Arabic Normalization
+      function normalizeFa(str) {
+        return (str || '')
+          .trim()
+          .toLowerCase()
+          .replace(/ي/g, 'ی')
+          .replace(/ك/g, 'ک');
+      }
+
       function filterMenu(query) {
-        const q = query.trim().toLowerCase();
+        const q = normalizeFa(query);
         let visibleSections = 0;
 
         sections.forEach(function (sec) {
-          const catMatch = q && (sec.dataset.catSearch || '').includes(q);
+          const catMatch = q && normalizeFa(sec.dataset.catSearch).includes(q);
           const rows = sec.querySelectorAll('.menu-item-row');
           let hasVisibleRow = false;
 
           rows.forEach(function (row) {
-            const rowMatch = !q || catMatch || (row.dataset.search || '').includes(q);
+            const rowMatch = !q || catMatch || normalizeFa(row.dataset.search).includes(q);
             row.classList.toggle('hidden', !rowMatch);
             if (rowMatch) hasVisibleRow = true;
           });
@@ -1508,25 +1501,18 @@
       });
 
       // =========================================================================
-      // 6. SILKY-SMOOTH FALLING SNOWFLAKES CANVAS (42 PARTICLES, MATTE WINTER)
+      // 6. SILKY-SMOOTH FALLING SNOWFLAKES CANVAS (60 PARTICLES, WHITE & ICY BLUE)
       // =========================================================================
-      const canvas = document.getElementById('snow-canvas');
+      const canvas = document.getElementById('snowCanvas');
       const ctx = canvas.getContext('2d');
       const snowToggleBtn = document.getElementById('snowToggleBtn');
-      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      const FLAKE_COUNT = 42;
-      const SNOW_COLORS = [
-        'rgba(125, 160, 192, 0.52)',
-        'rgba(155, 185, 212, 0.48)',
-        'rgba(255, 255, 255, 0.85)'
-      ];
-
+      const FLAKE_COUNT = 60;
       let width = window.innerWidth;
       let height = window.innerHeight;
       let dpr = Math.min(window.devicePixelRatio || 1, 2);
       let flakes = [];
-      let snowActive = !prefersReducedMotion;
+      let snowActive = true;
       let rafId = null;
 
       function resizeCanvas() {
@@ -1539,20 +1525,24 @@
       }
 
       function createFlake(startAtTop) {
-        const isCrystal = Math.random() < 0.38;
-        const size = isCrystal ? (3.6 + Math.random() * 3.4) : (2 + Math.random() * 3.2);
+        const isCrystal = Math.random() < 0.42;
+        const radius = isCrystal
+          ? (5 + Math.random() * 5)      // 5px - 10px 6-pointed crystals
+          : (2.2 + Math.random() * 3.2); // 2.2px - 5.4px soft round particles
+
         return {
           x: Math.random() * width,
-          y: startAtTop ? (-10 - Math.random() * 40) : (Math.random() * height),
-          r: size,
+          y: startAtTop ? (-15 - Math.random() * 35) : (Math.random() * height),
+          r: radius,
           isCrystal: isCrystal,
-          speedY: 0.45 + Math.random() * 0.9,
-          driftAmp: 0.25 + Math.random() * 0.55,
+          color: Math.random() < 0.65 ? '#FFFFFF' : '#D8EEF7',
+          speedY: 0.7 + Math.random() * 1.25,
+          driftAmp: 0.35 + Math.random() * 0.65,
           driftPhase: Math.random() * Math.PI * 2,
-          driftSpeed: 0.008 + Math.random() * 0.012,
+          driftSpeed: 0.01 + Math.random() * 0.014,
           angle: Math.random() * Math.PI * 2,
-          spin: (Math.random() - 0.5) * 0.014,
-          color: SNOW_COLORS[Math.floor(Math.random() * SNOW_COLORS.length)]
+          spin: (Math.random() - 0.5) * 0.018,
+          alpha: 0.68 + Math.random() * 0.28
         };
       }
 
@@ -1563,12 +1553,13 @@
         }
       }
 
-      function drawCrystal(x, y, radius, angle, color) {
+      function drawCrystal(x, y, radius, angle, alpha, color) {
         ctx.save();
         ctx.translate(x, y);
         ctx.rotate(angle);
-        ctx.strokeStyle = color === 'rgba(255, 255, 255, 0.85)' ? '#8CA8C2' : color;
-        ctx.lineWidth = 1.05;
+        ctx.globalAlpha = alpha;
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1.3;
         ctx.lineCap = 'round';
 
         for (let i = 0; i < 6; i++) {
@@ -1577,16 +1568,25 @@
           ctx.lineTo(0, -radius);
           ctx.stroke();
 
-          // Tiny delicate crystal branch
           ctx.beginPath();
-          ctx.moveTo(0, -radius * 0.58);
-          ctx.lineTo(radius * 0.24, -radius * 0.8);
-          ctx.moveTo(0, -radius * 0.58);
-          ctx.lineTo(-radius * 0.24, -radius * 0.8);
+          ctx.moveTo(0, -radius * 0.55);
+          ctx.lineTo(radius * 0.26, -radius * 0.78);
+          ctx.moveTo(0, -radius * 0.55);
+          ctx.lineTo(-radius * 0.26, -radius * 0.78);
           ctx.stroke();
 
           ctx.rotate(Math.PI / 3);
         }
+        ctx.restore();
+      }
+
+      function drawCircleFlake(x, y, radius, alpha, color) {
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        ctx.arc(x, y, radius, 0, Math.PI * 2);
+        ctx.fill();
         ctx.restore();
       }
 
@@ -1605,25 +1605,17 @@
           f.x += Math.sin(f.driftPhase) * f.driftAmp;
           f.angle += f.spin;
 
-          if (f.y > height + 14) {
+          if (f.y > height + 15) {
             flakes[i] = createFlake(true);
             continue;
           }
-          if (f.x > width + 14) f.x = -10;
-          if (f.x < -14) f.x = width + 10;
+          if (f.x > width + 15) f.x = -12;
+          if (f.x < -15) f.x = width + 12;
 
           if (f.isCrystal) {
-            drawCrystal(f.x, f.y, f.r, f.angle, f.color);
+            drawCrystal(f.x, f.y, f.r, f.angle, f.alpha, f.color);
           } else {
-            ctx.beginPath();
-            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-            ctx.fillStyle = f.color;
-            ctx.fill();
-            if (f.color === 'rgba(255, 255, 255, 0.85)') {
-              ctx.strokeStyle = 'rgba(140, 168, 194, 0.45)';
-              ctx.lineWidth = 0.7;
-              ctx.stroke();
-            }
+            drawCircleFlake(f.x, f.y, f.r, f.alpha, f.color);
           }
         }
 
@@ -1632,7 +1624,7 @@
 
       function updateSnowButtonUI() {
         snowToggleBtn.setAttribute('aria-pressed', String(snowActive));
-        snowToggleBtn.style.opacity = snowActive ? '1' : '0.55';
+        snowToggleBtn.style.opacity = snowActive ? '1' : '0.5';
       }
 
       function startSnow() {
@@ -1672,15 +1664,18 @@
 
       window.addEventListener('resize', resizeCanvas);
 
-      // Initialize snow on load
-      window.onload = function () {
+      function bootSnow() {
         resizeCanvas();
         initFlakes();
         updateSnowButtonUI();
-        if (snowActive) {
-          startSnow();
-        }
-      };
+        startSnow();
+      }
+
+      if (document.readyState === 'complete') {
+        bootSnow();
+      } else {
+        window.addEventListener('load', bootSnow);
+      }
     })();
   </script>
 </body>
